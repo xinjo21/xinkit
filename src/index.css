@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-terminal-green: #8fcf91;
+  --color-xinkit-background: #18191b;
+  --color-xinkit-surface: #202124;
+  --color-xinkit-raised: #292a2e;
+  --color-xinkit-border: #3b3d42;
+  --color-xinkit-muted: #a3a5aa;
+  --color-xinkit-text: #dfe1e5;
+  --color-xinkit-warning: #f0bb62;
+  --color-xinkit-error: #f27676;
+  --color-xinkit-info: #7cb7f2;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-mono);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-terminal-green: #438c4b;
+  --color-xinkit-background: #f1f2f4;
+  --color-xinkit-surface: #fafafa;
+  --color-xinkit-raised: #e7e8eb;
+  --color-xinkit-border: #d2d4d9;
+  --color-xinkit-muted: #686b72;
+  --color-xinkit-text: #292b30;
+  --color-xinkit-warning: #8a5d18;
+  --color-xinkit-error: #a33f3f;
+  --color-xinkit-info: #315f8b;
+}

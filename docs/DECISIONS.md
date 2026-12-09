@@ -1,0 +1,64 @@
+# Decisions
+
+## Phase 0
+
+- **Implementation pause and direction:** The user stopped the all-at-once
+  implementation because the emerging UI was not sufficiently modular and was
+  using hand-authored component CSS instead of Tailwind utilities. The user
+  explicitly requested Tailwind CSS, feature-based modularity, shareable
+  components, and KISS/DRY/SOLID. Resume by splitting the in-progress UI into
+  focused feature components and shared primitives before adding more behavior.
+- **UI-first delivery:** Implement the visual interface before utility
+  functionality. Keep utility routes as UI placeholders until the user asks to
+  add behavior. Component styling uses Tailwind utilities and shared components;
+  do not create component-level stylesheet systems.
+- **Theme:** Use a manually selected dark/light theme through semantic Tailwind
+  tokens and persist the preference locally. Use neutral gray surfaces and a
+  moderately vivid green accent.
+- **Visual direction:** Keep the interface terminal-inspired and keyboard-first.
+  Use translucent surfaces, subtle borders, and backdrop blur for a restrained
+  glass effect, while keeping text legible over both themes. Keep sidebar group
+  labels green. The dashboard should stay compact without the workspace
+  breadcrumb, welcome heading, utility filter, or descriptive subtitle.
+- **Navigation and status:** Keep the terminal-style utility navigator directly
+  above the bottom online/offline, date/time, and local-mode status row. Show
+  active Vim-style prefix-plus-key sequences on destinations. Define the prefix,
+  timeout, and destination keys centrally; derive displayed hints and manual
+  instructions from that configuration. Include an in-app manual that explains
+  the “go to” prefix, each binding, and other navigation and workspace controls.
+- **Future feature idea:** Consider a color generator for HEX colors, contrast
+  checks, and analogous, complementary, and shade palettes. This remains future
+  scope until separately requested.
+- **Formatting and linting:** Keep Prettier options explicit in
+  `.prettierrc.json` and use ESLint flat config for JavaScript and TypeScript.
+- **Testing policy:** Do not author or run tests unless the user changes this
+  instruction. Existing Phase 0 test scaffolding is retained but unused.
+- **Vite + React + TypeScript:** use the official Vite React TypeScript
+  scaffold as the client application baseline.
+- **Node/npm:** use the installed Node 22 LTS line and npm; keep the npm lockfile
+  authoritative.
+- **Tailwind CSS v4:** use the official `@tailwindcss/vite` plugin integration.
+- **React Router:** use the current declarative browser-router API with a
+  minimal root route.
+- **Vitest:** use it with the existing Vite configuration, jsdom, and React
+  Testing Library for unit/component testing.
+- **Playwright:** configure Chromium browser tests as a separately runnable
+  end-to-end layer.
+- **TypeScript compatibility:** Vite scaffold selected TypeScript 7, but
+  current typescript-eslint declares support only for TypeScript below 6.1.
+  Pin TypeScript to the compatible 5.9 line rather than forcing an unsupported
+  peer dependency. Re-evaluate this during future dependency upgrades.
+- **Scope:** add only foundation dependencies in Phase 0. Feature libraries
+  such as Zustand, Luxon, Dexie, image parsers, and PWA tooling are deferred
+  until their owning phase validates compatibility and need.
+
+## Open technical investigations
+
+- Confirm exchange-rate provider currency coverage, licensing, CORS behavior,
+  quotas, and update cadence before Phase 3.
+- Confirm real format/parser support and actual shutter-count availability
+  before promising camera compatibility in Phase 4.
+- Confirm lossless and selective metadata-removal coverage by format before
+  Phase 5.
+- Define browser support targets and CSP deployment constraints before PWA and
+  release hardening.
