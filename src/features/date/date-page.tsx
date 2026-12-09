@@ -7,17 +7,37 @@ import {
 } from "../../components/ui/form-controls";
 import { PageHeading } from "../../components/ui/page-heading";
 import { Panel } from "../../components/ui/panel";
-import { getDayDifference, offsetDate } from "./date-calculator";
+import {
+  getDateDifference,
+  getDayDifference,
+  offsetDate,
+} from "./date-calculator";
+import { useSearchParams } from "react-router";
 
 export function DatePage() {
+  const [searchParams] = useSearchParams();
   const today = DateTime.now().toISODate() ?? "";
-  const [mode, setMode] = useState<"difference" | "offset">("difference");
-  const [start, setStart] = useState(today);
-  const [end, setEnd] = useState(today);
+  const [mode, setMode] = useState<"difference" | "offset">(
+    searchParams.get("mode") === "offset" ? "offset" : "difference",
+  );
+  const [start, setStart] = useState(searchParams.get("start") ?? today);
+  const [end, setEnd] = useState(searchParams.get("end") ?? today);
   const [amount, setAmount] = useState("7");
   const [unit, setUnit] = useState<"days" | "weeks" | "months">("days");
   const difference = getDayDifference(start, end);
+  const dateDifference = getDateDifference(start, end);
   const shifted = offsetDate(start, Number(amount), unit);
+  const combinedParts = dateDifference
+    ? (
+        [
+          [dateDifference.combined.years, "year"],
+          [dateDifference.combined.months, "month"],
+          [dateDifference.combined.days, "day"],
+        ] as const
+      )
+        .filter(([value]) => value > 0)
+        .map(([value, label]) => `${value} ${label}${value === 1 ? "" : "s"}`)
+    : [];
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
@@ -90,16 +110,59 @@ export function DatePage() {
         <div aria-live="polite" className="border-t border-xinkit-border pt-5">
           <p className="text-xs uppercase tracking-wide text-xinkit-muted">
             {mode === "difference"
-              ? "Calendar day difference"
+              ? "Date difference totals"
               : "Calculated date"}
           </p>
-          <output className="mt-2 block text-xl font-medium text-terminal-blue">
-            {mode === "difference"
-              ? difference === null
-                ? "Enter valid dates"
-                : `${Math.abs(difference).toLocaleString()} day${Math.abs(difference) === 1 ? "" : "s"}${difference < 0 ? " earlier" : ""}`
-              : (shifted ?? "Enter a valid date and whole-number amount")}
-          </output>
+          {mode === "difference" ? (
+            difference === null || dateDifference === null ? (
+              <output className="mt-2 block text-xl font-medium text-terminal-blue">
+                Enter valid dates
+              </output>
+            ) : (
+              <div className="mt-3 space-y-4">
+                <div>
+                  <p className="text-xs text-xinkit-muted">
+                    Combined difference
+                  </p>
+                  <output className="mt-1 block text-lg font-medium text-terminal-blue">
+                    {combinedParts.join(", ") || "0 days"}
+                  </output>
+                </div>
+                <div className="space-y-2 border-t border-xinkit-border pt-4">
+                  <p className="text-xs text-xinkit-muted">Totals</p>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div>
+                      <p className="text-xs text-xinkit-muted">Total years</p>
+                      <output className="mt-1 block text-lg font-medium text-terminal-blue">
+                        {dateDifference.totals.years.toLocaleString(undefined, {
+                          maximumFractionDigits: 2,
+                        })}
+                      </output>
+                    </div>
+                    <div>
+                      <p className="text-xs text-xinkit-muted">Total months</p>
+                      <output className="mt-1 block text-lg font-medium text-terminal-blue">
+                        {dateDifference.totals.months.toLocaleString(
+                          undefined,
+                          { maximumFractionDigits: 2 },
+                        )}
+                      </output>
+                    </div>
+                    <div>
+                      <p className="text-xs text-xinkit-muted">Total days</p>
+                      <output className="mt-1 block text-lg font-medium text-terminal-blue">
+                        {dateDifference.totals.days.toLocaleString()}
+                      </output>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          ) : (
+            <output className="mt-2 block text-xl font-medium text-terminal-blue">
+              {shifted ?? "Enter a valid date and whole-number amount"}
+            </output>
+          )}
           {mode === "difference" && difference !== null && (
             <p className="mt-1 text-xs text-xinkit-muted">
               {difference < 0
