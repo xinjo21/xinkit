@@ -1,7 +1,7 @@
 import { Command } from "cmdk";
 import { Search, X } from "lucide-react";
 import { useNavigate } from "react-router";
-import { formatNavigationShortcut, utilities } from "../../config/utilities";
+import { utilities } from "../../config/utilities";
 import { IconButton } from "../ui/icon-button";
 
 type CommandMenuProps = {
@@ -41,7 +41,7 @@ export function CommandMenu({ open, onClose }: CommandMenuProps) {
             className="text-xs text-xinkit-muted"
           >
             {utilities.map(
-              ({ name, description, path, icon: Icon, shortcutKey }) => (
+              ({ name, description, path, icon: Icon, command }) => (
                 <Command.Item
                   key={path}
                   className="flex cursor-pointer items-center gap-3 px-2 py-2.5 text-xs aria-selected:bg-xinkit-raised aria-selected:text-terminal-blue"
@@ -57,7 +57,7 @@ export function CommandMenu({ open, onClose }: CommandMenuProps) {
                   />
                   <span>{name}</span>
                   <span className="ml-auto text-xs text-xinkit-muted">
-                    {formatNavigationShortcut(shortcutKey)}
+                    {command}
                   </span>
                 </Command.Item>
               ),

@@ -20,16 +20,19 @@
   glass effect, while keeping text legible over both themes. Keep sidebar group
   labels blue. The dashboard should stay compact without the workspace
   breadcrumb, welcome heading, utility filter, or descriptive subtitle.
-- **Navigation and status:** Keep the terminal-style utility navigator directly
-  above the bottom online/offline, date/time, and local-mode status row. Show
-  active Vim-style prefix-plus-key sequences on destinations. Define the prefix,
-  timeout, and destination keys centrally; derive displayed hints and manual
-  instructions from that configuration. Include an in-app manual that explains
-  the “go to” prefix, each binding, and other navigation and workspace controls.
+- **Navigation and status:** Keep the terminal-style command prompt directly
+  above the bottom online/offline, date/time, and local-mode status row. Use
+  direct aliases for tool navigation and command calculations. Preview valid
+  calculations while typing; Enter opens the relevant tool with the parsed
+  inputs. Keep aliases centralized in the utility catalog and document them in
+  the in-app manual. Retain Ctrl/⌘ K for the searchable command menu.
 - **Color tools:** Keep HEX palette generation and WCAG contrast checking as
   separate utilities. Include a golden-angle palette that steps hues by
   approximately 137.5°. The user approved both tools, with contrast available
   from its own navigation destination.
+- **Currency rates:** Use Frankfurter's v2 reference-rate API behind a
+  feature-local provider boundary. Cache rates locally for offline fallback;
+  display the provider's observation date and distinguish stale cached data.
 - **Formatting and linting:** Keep Prettier options explicit in
   `.prettierrc.json` and use ESLint flat config for JavaScript and TypeScript.
 - **Testing policy:** Do not author or run tests unless the user changes this

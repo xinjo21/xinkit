@@ -24,28 +24,14 @@ export type UtilityGroup =
   | "Photography"
   | "Settings";
 
-export const navigationShortcut = {
-  prefix: "g",
-  timeoutMs: 1000,
-} as const;
-
 export type Utility = {
   name: string;
   description: string;
   path: string;
   group: UtilityGroup;
   icon: LucideIcon;
-  shortcutKey: string;
+  command: string;
 };
-
-export function formatNavigationShortcut(key: string) {
-  return `${navigationShortcut.prefix} ${key}`;
-}
-
-export function formatNavigationShortcutTimeout() {
-  const seconds = navigationShortcut.timeoutMs / 1000;
-  return `${seconds} ${seconds === 1 ? "second" : "seconds"}`;
-}
 
 export const utilities: Utility[] = [
   {
@@ -54,7 +40,7 @@ export const utilities: Utility[] = [
     path: "/",
     group: "Workspace",
     icon: LayoutDashboard,
-    shortcutKey: "h",
+    command: "dash",
   },
   {
     name: "Favorites",
@@ -62,7 +48,7 @@ export const utilities: Utility[] = [
     path: "/favorites",
     group: "Workspace",
     icon: Star,
-    shortcutKey: "f",
+    command: "fav",
   },
   {
     name: "Manual",
@@ -70,7 +56,7 @@ export const utilities: Utility[] = [
     path: "/manual",
     group: "Workspace",
     icon: BookOpen,
-    shortcutKey: "?",
+    command: "man",
   },
   {
     name: "Currency conversion",
@@ -78,7 +64,7 @@ export const utilities: Utility[] = [
     path: "/convert/currency",
     group: "Conversion",
     icon: Coins,
-    shortcutKey: "c",
+    command: "curr",
   },
   {
     name: "Unit conversion",
@@ -86,7 +72,7 @@ export const utilities: Utility[] = [
     path: "/convert/units",
     group: "Conversion",
     icon: Ruler,
-    shortcutKey: "u",
+    command: "unit",
   },
   {
     name: "Time conversion",
@@ -94,7 +80,7 @@ export const utilities: Utility[] = [
     path: "/convert/time",
     group: "Conversion",
     icon: Clock3,
-    shortcutKey: "t",
+    command: "time",
   },
   {
     name: "Date calculator",
@@ -102,7 +88,7 @@ export const utilities: Utility[] = [
     path: "/utils/date",
     group: "Conversion",
     icon: CalendarDays,
-    shortcutKey: "d",
+    command: "date",
   },
   {
     name: "Password generator",
@@ -110,15 +96,15 @@ export const utilities: Utility[] = [
     path: "/utils/password",
     group: "Utilities",
     icon: KeyRound,
-    shortcutKey: "p",
+    command: "pass",
   },
   {
     name: "Color generator",
-    description: "Generate analogous, complementary, and shade palettes",
+    description: "Generate color palettes from a HEX color",
     path: "/utils/colors",
     group: "Design",
     icon: Palette,
-    shortcutKey: "o",
+    command: "colg",
   },
   {
     name: "Contrast checker",
@@ -126,7 +112,7 @@ export const utilities: Utility[] = [
     path: "/utils/contrast",
     group: "Design",
     icon: Contrast,
-    shortcutKey: "a",
+    command: "cont",
   },
   {
     name: "Image metadata",
@@ -134,7 +120,7 @@ export const utilities: Utility[] = [
     path: "/photo/exif",
     group: "Photography",
     icon: FileImage,
-    shortcutKey: "e",
+    command: "meta",
   },
   {
     name: "Strip metadata",
@@ -142,7 +128,7 @@ export const utilities: Utility[] = [
     path: "/photo/strip",
     group: "Photography",
     icon: Shield,
-    shortcutKey: "m",
+    command: "strip",
   },
   {
     name: "Megapixel calculator",
@@ -150,7 +136,7 @@ export const utilities: Utility[] = [
     path: "/photo/megapixels",
     group: "Photography",
     icon: Gauge,
-    shortcutKey: "x",
+    command: "mpcalc",
   },
   {
     name: "Settings",
@@ -158,7 +144,7 @@ export const utilities: Utility[] = [
     path: "/settings",
     group: "Settings",
     icon: Settings,
-    shortcutKey: "s",
+    command: "sett",
   },
 ];
 

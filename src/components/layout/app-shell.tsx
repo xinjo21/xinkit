@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Outlet, useNavigate } from "react-router";
-import { navigationShortcut, utilities } from "../../config/utilities";
+import { useCallback, useEffect, useState } from "react";
+import { Outlet } from "react-router";
 import { AppHeader } from "./app-header";
 import { CommandMenu } from "./command-menu";
 import { Sidebar } from "./sidebar";
@@ -17,9 +16,6 @@ function getInitialTheme(): Theme {
 }
 
 export function AppShell() {
-  const navigate = useNavigate();
-  const pendingGo = useRef(false);
-  const sequenceTimer = useRef<number | undefined>(undefined);
   const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [commandMenuOpen, setCommandMenuOpen] = useState(false);
@@ -32,71 +28,18 @@ export function AppShell() {
   }, [theme]);
 
   useEffect(() => {
-    const clearPendingGo = () => {
-      pendingGo.current = false;
-      if (sequenceTimer.current !== undefined) {
-        window.clearTimeout(sequenceTimer.current);
-        sequenceTimer.current = undefined;
-      }
-    };
-
     const handleShortcut = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        clearPendingGo();
         setCommandMenuOpen(true);
-        return;
-      }
-
-      if (commandMenuOpen || event.altKey || event.ctrlKey || event.metaKey) {
-        return;
-      }
-
-      const target = event.target;
-      if (
-        target instanceof HTMLElement &&
-        target.closest("input, textarea, select, [contenteditable='true']")
-      ) {
-        clearPendingGo();
-        return;
-      }
-
-      if (pendingGo.current) {
-        clearPendingGo();
-        const utility = utilities.find(
-          (item) => item.shortcutKey.toLowerCase() === event.key.toLowerCase(),
-        );
-        if (utility) {
-          event.preventDefault();
-          setMobileNavigationOpen(false);
-          navigate(utility.path);
-        }
-        return;
-      }
-
-      if (
-        event.key.toLowerCase() === navigationShortcut.prefix.toLowerCase() &&
-        !event.repeat
-      ) {
-        event.preventDefault();
-        pendingGo.current = true;
-        sequenceTimer.current = window.setTimeout(
-          clearPendingGo,
-          navigationShortcut.timeoutMs,
-        );
       }
     };
 
     window.addEventListener("keydown", handleShortcut);
     return () => {
       window.removeEventListener("keydown", handleShortcut);
-      pendingGo.current = false;
-      if (sequenceTimer.current !== undefined) {
-        window.clearTimeout(sequenceTimer.current);
-        sequenceTimer.current = undefined;
-      }
     };
-  }, [commandMenuOpen, navigate]);
+  }, []);
 
   return (
     <div className="flex min-h-screen bg-linear-to-br from-xinkit-background via-xinkit-background to-xinkit-raised font-mono text-xinkit-text">

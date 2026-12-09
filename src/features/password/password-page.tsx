@@ -5,6 +5,8 @@ import { Field, TextInput } from "../../components/ui/form-controls";
 import { PageHeading } from "../../components/ui/page-heading";
 import { Panel } from "../../components/ui/panel";
 import { generatePassword, type PasswordOptions } from "./password-generator";
+import { consumeCommandPassword } from "./command-password";
+import { useSearchParams } from "react-router";
 
 const optionLabels: Array<{ key: keyof PasswordOptions; label: string }> = [
   { key: "lowercase", label: "Lowercase" },
@@ -14,14 +16,31 @@ const optionLabels: Array<{ key: keyof PasswordOptions; label: string }> = [
 ];
 
 export function PasswordPage() {
-  const [length, setLength] = useState("20");
-  const [options, setOptions] = useState<PasswordOptions>({
-    lowercase: true,
-    uppercase: true,
-    numbers: true,
-    symbols: true,
+  const [searchParams] = useSearchParams();
+  const [length, setLength] = useState(searchParams.get("length") ?? "20");
+  const [options, setOptions] = useState<PasswordOptions>(() => {
+    if (
+      !["lowercase", "uppercase", "numbers", "symbols"].some((key) =>
+        searchParams.has(key),
+      )
+    ) {
+      return {
+        lowercase: true,
+        uppercase: true,
+        numbers: true,
+        symbols: true,
+      };
+    }
+    return {
+      lowercase: searchParams.get("lowercase") === "true",
+      uppercase: searchParams.get("uppercase") === "true",
+      numbers: searchParams.get("numbers") === "true",
+      symbols: searchParams.get("symbols") === "true",
+    };
   });
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState(
+    () => consumeCommandPassword() ?? "",
+  );
   const [message, setMessage] = useState("");
 
   function createPassword() {

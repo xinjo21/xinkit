@@ -18,8 +18,8 @@ the user changes that instruction.
 - [x] Terminal-inspired tokens and persisted dark/light theme.
 - [x] Responsive shell, collapsible sidebar, compact header, status row, routes,
       dashboard cards, and command menu.
-- [x] Blue sidebar group labels, bottom terminal navigator, configurable
-      Vim-style navigation shortcuts, and in-app Manual.
+- [x] Blue sidebar group labels, bottom terminal command prompt, command
+      aliases, and in-app Manual.
 - [x] Apply the requested translucent, softly blurred surface treatment while
       maintaining readable contrast in both themes.
 - [x] Review and accept the UI visually.
@@ -33,12 +33,12 @@ the user changes that instruction.
 - [x] Megapixel calculator.
 - [x] Preserve offline behavior and follow the project's testing restriction.
 
-## [ ] Phase 3 — Currency conversion
+## [x] Phase 3 — Currency conversion
 
-- [ ] Research and select a reference-rate provider.
-- [ ] Implement a provider boundary, currency selection, and decimal-safe
+- [x] Research and select Frankfurter for reference rates.
+- [x] Implement a provider boundary, currency selection, and decimal-safe
       calculations.
-- [ ] Add caching, stale/offline labeling, and failure handling.
+- [x] Add caching, stale/offline labeling, and failure handling.
 
 ## [ ] Phase 4 — Image metadata inspector
 

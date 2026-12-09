@@ -1,7 +1,6 @@
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import { Link } from "react-router";
 import type { Utility } from "../../../config/utilities";
-import { formatNavigationShortcut } from "../../../config/utilities";
 import { Panel } from "../../../components/ui/panel";
 
 type UtilityCardProps = {
@@ -30,7 +29,7 @@ export function UtilityCard({
           </span>
           <div className="flex items-center gap-2">
             <kbd className="border border-xinkit-border px-1.5 py-0.5 text-xs text-xinkit-muted">
-              {formatNavigationShortcut(utility.shortcutKey)}
+              {utility.command}
             </kbd>
             <ArrowUpRight
               aria-hidden="true"

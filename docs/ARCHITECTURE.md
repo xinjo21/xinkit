@@ -20,10 +20,10 @@ The visual direction is terminal-inspired, keyboard-first, and compact. Prefer
 translucent surfaces and restrained backdrop blur for glass-like treatments,
 with readable contrast in both themes. Keep the terminal navigator immediately
 above the persistent online/offline, date/time, and local-mode status row.
-Use the displayed Vim-style prefix-plus-key sequences as active
-route-navigation bindings. Keep the prefix, timeout, and per-destination keys
-centralized in `src/config/utilities.ts`; derive shortcut labels, terminal
-prompt hints, behavior, and the in-app manual from that configuration.
+Use direct command aliases in `src/config/utilities.ts` for navigation and
+calculations. Preview valid commands in the terminal prompt and open the
+corresponding tool with its inputs when Enter is pressed. Keep displayed
+aliases, command suggestions, and the in-app manual derived from that catalog.
 
 ## Planned layers
 
@@ -65,4 +65,6 @@ React. Use sanitized fixtures for any future image-format tests.
 The shell, dashboard, utility catalog, navigation, command dialog, status bar,
 shared primitives, and feature pages are separated into focused files. Unit,
 password, time, date, and megapixel calculations run locally in the browser.
-Currency and image-processing routes remain placeholders.
+Currency reference rates come from Frankfurter through the currency feature's
+provider boundary and are cached locally for offline use. Image-processing
+routes remain placeholders.

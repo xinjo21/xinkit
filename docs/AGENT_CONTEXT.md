@@ -2,7 +2,8 @@
 
 ## Current phase
 
-Phase 2 — Core offline utilities. Phase 1 has been visually accepted.
+Phase 4 — Image metadata inspection. Phases 1 and 2 have been visually accepted;
+Phase 3 currency conversion is implemented.
 
 ## Completed
 
@@ -12,12 +13,12 @@ Phase 2 — Core offline utilities. Phase 1 has been visually accepted.
 - Added root-route unit/component and browser smoke tests.
 - Documented architecture, roadmap, decisions, feature inventory, and known
   compatibility boundaries.
-- Implemented unit, password, time, date, megapixel, and color utilities with
-  feature logic separated from React presentation.
+- Implemented unit, password, time, date, megapixel, color, contrast, and
+  currency utilities with feature logic separated from React presentation.
 
 ## Pending
 
-- Currency conversion and photography metadata tools remain unimplemented.
+- Photography metadata tools remain unimplemented.
 
 ## Modified areas
 
@@ -39,9 +40,9 @@ longer shows the "Local-first workspace" label.
   directly above the bottom online/offline, date/time, and local-mode row.
 - Keep the dashboard free of the workspace breadcrumb, welcome heading, filter,
   and descriptive subtitle.
-- Support Vim-style prefix-then-key route shortcuts. Keep the prefix, timeout,
-  and destination keys centralized and derive their behavior and all displayed
-  hints, including the terminal prompt and Manual page, from that configuration.
+- Use direct command aliases for tool navigation and live command previews.
+  Keep aliases centralized in the utility catalog and derive displayed command
+  hints and Manual instructions from that configuration.
 - Color palettes are available at `/utils/colors`; contrast checking has its own
   route at `/utils/contrast`.
 
@@ -57,7 +58,7 @@ longer shows the "Local-first workspace" label.
 ## Known issues and blockers
 
 - Image format and shutter count capability is deliberately unverified.
-- Currency conversion and image-related behavior are not implemented.
+- Image-related behavior is not implemented.
 - Phase 2 feature behavior is not test-verified per the user's testing policy.
 
 ## Testing results
@@ -70,8 +71,8 @@ Tests are intentionally not authored or run per user instruction.
 
 ## Recommended next steps
 
-Implement Phase 3 currency conversion after researching a reference-rate
-provider. Keep feature logic in relevant folders and separate from view
+Begin Phase 4 by researching supported image metadata and shutter-count
+availability. Keep feature logic in relevant folders and separate from view
 components. Do not author or run tests.
 
 ## Rejected approaches

@@ -5,13 +5,13 @@ This index groups implementation by the approved roadmap phases:
 
 - Phase 1: workspace shell and dashboard.
 - Phase 2: units, password, time, date, megapixel, and color tools.
-- Phase 3: reference-rate currency conversion.
+- Phase 3: reference-rate currency conversion using Frankfurter.
 - Phase 4: local image metadata and shutter-count inspection.
 - Phase 5: local metadata removal and output verification.
 - Phase 6: command palette, favorites, history, and settings.
 - Phase 7: installable offline application shell.
 - Phase 8: release quality and documentation.
-- UI foundation: in-app Manual page documenting navigation and keyboard shortcuts.
+- UI foundation: in-app Manual page documenting commands and workspace controls.
 - Color generator: HEX input and analogous, complementary, golden-angle, and
   shade palettes.
 - Contrast checker: WCAG text and background contrast evaluation.

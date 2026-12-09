@@ -1,5 +1,6 @@
 import { DateTime } from "luxon";
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import {
   Field,
   SelectInput,
@@ -18,14 +19,19 @@ const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const initialLocalTime = DateTime.now().toFormat("yyyy-MM-dd'T'HH:mm");
 
 export function TimePage() {
+  const [searchParams] = useSearchParams();
   const zones = useMemo(() => {
     const allZones = getTimeZones();
     return [...new Set(["UTC", localZone, ...allZones])];
   }, []);
   const [mode, setMode] = useState<"zones" | "timestamp">("zones");
-  const [value, setValue] = useState(initialLocalTime);
-  const [sourceZone, setSourceZone] = useState(localZone);
-  const [targetZone, setTargetZone] = useState("UTC");
+  const [value, setValue] = useState(
+    searchParams.get("value") ?? initialLocalTime,
+  );
+  const [sourceZone, setSourceZone] = useState(
+    searchParams.get("from") ?? localZone,
+  );
+  const [targetZone, setTargetZone] = useState(searchParams.get("to") ?? "UTC");
   const [timestampUnit, setTimestampUnit] = useState<
     "seconds" | "milliseconds"
   >("seconds");

@@ -8,12 +8,25 @@ import { PageHeading } from "../../components/ui/page-heading";
 import { Panel } from "../../components/ui/panel";
 import { convertUnit, getUnits, unitMeasures } from "./unit-conversion";
 import type convert from "convert-units";
+import { useSearchParams } from "react-router";
 
 export function UnitsPage() {
-  const [measure, setMeasure] = useState<convert.Measure>("length");
-  const [value, setValue] = useState("1");
-  const [from, setFrom] = useState<convert.Unit>("m");
-  const [to, setTo] = useState<convert.Unit>("ft");
+  const [searchParams] = useSearchParams();
+  const initialFrom = searchParams.get("from") ?? "m";
+  const initialTo = searchParams.get("to") ?? "ft";
+  const [measure, setMeasure] = useState<convert.Measure>(
+    () =>
+      unitMeasures.find(({ value }) => {
+        const units = getUnits(value);
+        return (
+          units.some((unit) => unit.abbr === initialFrom) &&
+          units.some((unit) => unit.abbr === initialTo)
+        );
+      })?.value ?? "length",
+  );
+  const [value, setValue] = useState(searchParams.get("value") ?? "1");
+  const [from, setFrom] = useState<convert.Unit>(initialFrom as convert.Unit);
+  const [to, setTo] = useState<convert.Unit>(initialTo as convert.Unit);
   const units = getUnits(measure);
   const fromUnit = units.some((unit) => unit.abbr === from)
     ? from

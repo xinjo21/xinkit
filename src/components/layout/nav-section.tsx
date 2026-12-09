@@ -1,9 +1,5 @@
 import { NavLink } from "react-router";
-import {
-  formatNavigationShortcut,
-  utilities,
-  type UtilityGroup,
-} from "../../config/utilities";
+import { utilities, type UtilityGroup } from "../../config/utilities";
 
 export function NavSection({
   group,
@@ -22,7 +18,7 @@ export function NavSection({
         </h2>
       )}
       <ul className="space-y-0.5">
-        {links.map(({ name, path, icon: Icon, shortcutKey }) => (
+        {links.map(({ name, path, icon: Icon, command }) => (
           <li key={path}>
             <NavLink
               end={path === "/"}
@@ -43,9 +39,9 @@ export function NavSection({
               {!collapsed && (
                 <kbd
                   className="shrink-0 text-xs text-xinkit-muted"
-                  title={`Go to ${name}`}
+                  title={`Type ${command} in the command prompt`}
                 >
-                  {formatNavigationShortcut(shortcutKey)}
+                  {command}
                 </kbd>
               )}
             </NavLink>
