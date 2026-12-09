@@ -12,7 +12,8 @@ This index groups implementation by the approved roadmap phases:
 - Phase 7: installable offline application shell.
 - Phase 8: release quality and documentation.
 - UI foundation: in-app Manual page documenting navigation and keyboard shortcuts.
-- Color generator: HEX input and analogous, complementary, and shade palettes.
+- Color generator: HEX input and analogous, complementary, golden-angle, and
+  shade palettes.
 - Contrast checker: WCAG text and background contrast evaluation.
 
 Potential developer, photography, videography, and general utility expansions

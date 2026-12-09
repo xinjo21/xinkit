@@ -108,6 +108,9 @@ export function getColorPalettes(value: string) {
   return {
     analogous: [-30, 0, 30].map((offset) => hslToHex(withHueOffset(offset))),
     complementary: [hsl, withHueOffset(180)].map(hslToHex),
+    goldenAngle: Array.from({ length: 6 }, (_, index) =>
+      hslToHex(withHueOffset(index * 137.508)),
+    ),
     shades: [15, 30, 45, 60, 75, 90].map((lightness) =>
       hslToHex({ ...hsl, lightness: lightness / 100 }),
     ),

@@ -27,8 +27,9 @@
   instructions from that configuration. Include an in-app manual that explains
   the “go to” prefix, each binding, and other navigation and workspace controls.
 - **Color tools:** Keep HEX palette generation and WCAG contrast checking as
-  separate utilities. The user approved both, with contrast available from its
-  own navigation destination.
+  separate utilities. Include a golden-angle palette that steps hues by
+  approximately 137.5°. The user approved both tools, with contrast available
+  from its own navigation destination.
 - **Formatting and linting:** Keep Prettier options explicit in
   `.prettierrc.json` and use ESLint flat config for JavaScript and TypeScript.
 - **Testing policy:** Do not author or run tests unless the user changes this

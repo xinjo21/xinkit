@@ -41,7 +41,7 @@ function PaletteSection({
 }
 
 export function ColorsPage() {
-  const [baseHex, setBaseHex] = useState("#438C4B");
+  const [baseHex, setBaseHex] = useState("#315FA8");
   const palettes = getColorPalettes(baseHex);
 
   return (
@@ -82,6 +82,11 @@ export function ColorsPage() {
               colors={palettes.complementary}
               description="The base color and its opposite hue."
               title="Complementary"
+            />
+            <PaletteSection
+              colors={palettes.goldenAngle}
+              description="Hues rotated by the golden angle (about 137.5°) from the base."
+              title="Golden-angle"
             />
             <PaletteSection
               colors={palettes.shades}
