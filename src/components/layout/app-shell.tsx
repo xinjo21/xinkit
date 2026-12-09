@@ -42,13 +42,13 @@ export function AppShell() {
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-linear-to-br from-xinkit-background via-xinkit-background to-xinkit-raised font-mono text-xinkit-text">
+    <div className="flex h-screen overflow-hidden bg-linear-to-br from-xinkit-background via-xinkit-background to-xinkit-raised font-mono text-xinkit-text">
       <Sidebar
         collapsed={sidebarCollapsed}
         mobileOpen={mobileNavigationOpen}
         closeMobile={() => setMobileNavigationOpen(false)}
       />
-      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+      <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
         <AppHeader
           openNavigation={() => setMobileNavigationOpen(true)}
           openCommandMenu={() => setCommandMenuOpen(true)}
@@ -59,10 +59,14 @@ export function AppShell() {
             setTheme((current) => (current === "dark" ? "light" : "dark"))
           }
         />
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
+        <main
+          aria-label="Page content"
+          className="mx-auto min-h-0 w-full max-w-7xl flex-1 overflow-y-auto p-4 focus-visible:outline-2 focus-visible:outline-terminal-blue sm:p-6 lg:p-8"
+          tabIndex={0}
+        >
           <Outlet />
         </main>
-        <div className="sticky bottom-0 z-20 mt-auto">
+        <div className="z-20 shrink-0">
           <UtilityNavigator />
           <StatusBar />
         </div>
