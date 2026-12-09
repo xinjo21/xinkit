@@ -25,7 +25,7 @@ export function UtilityCard({
         to={utility.path}
       >
         <div className="mb-5 flex items-center justify-between">
-          <span className="grid size-9 place-items-center border border-xinkit-border/80 bg-xinkit-raised/70 text-terminal-green backdrop-blur-sm">
+          <span className="grid size-9 place-items-center border border-xinkit-border/80 bg-xinkit-raised/70 text-terminal-blue backdrop-blur-sm">
             <Icon aria-hidden="true" className="size-4" />
           </span>
           <div className="flex items-center gap-2">
@@ -51,7 +51,7 @@ export function UtilityCard({
             favorite ? `Unpin ${utility.name}` : `Pin ${utility.name}`
           }
           aria-pressed={favorite}
-          className="absolute right-3 top-3 grid size-8 place-items-center text-xinkit-muted hover:text-terminal-green"
+          className="absolute right-3 top-3 grid size-8 place-items-center text-xinkit-muted hover:text-terminal-blue"
           onClick={() => onToggleFavorite(utility.path)}
           type="button"
         >

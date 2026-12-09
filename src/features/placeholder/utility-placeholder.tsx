@@ -19,7 +19,7 @@ export function UtilityPlaceholder() {
       <Panel className="flex min-h-64 flex-col items-center justify-center gap-3 p-8 text-center">
         <Construction
           aria-hidden="true"
-          className="size-6 text-terminal-green"
+          className="size-6 text-terminal-blue"
         />
         <p className="text-sm font-medium text-xinkit-text">
           Utility workspace

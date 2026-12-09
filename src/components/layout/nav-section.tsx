@@ -17,7 +17,7 @@ export function NavSection({
   return (
     <section className="mb-5">
       {!collapsed && (
-        <h2 className="mb-2 px-3 text-xs font-medium uppercase tracking-wider text-terminal-green">
+        <h2 className="mb-2 px-3 text-xs font-medium uppercase tracking-wider text-terminal-blue">
           {group}
         </h2>
       )}
@@ -31,7 +31,7 @@ export function NavSection({
               className={({ isActive }) =>
                 `flex min-h-9 items-center gap-2 border-l-2 px-3 text-xs transition-colors ${
                   isActive
-                    ? "border-terminal-green bg-xinkit-raised text-xinkit-text"
+                    ? "border-terminal-blue bg-xinkit-raised text-xinkit-text"
                     : "border-transparent text-xinkit-muted hover:bg-xinkit-raised hover:text-xinkit-text"
                 }`
               }

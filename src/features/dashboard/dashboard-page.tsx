@@ -14,7 +14,7 @@ export function DashboardPage() {
     <div className="space-y-8">
       <section aria-labelledby="utilities-heading" className="space-y-3">
         <div className="flex items-center gap-2">
-          <Sparkles aria-hidden="true" className="size-4 text-terminal-green" />
+          <Sparkles aria-hidden="true" className="size-4 text-terminal-blue" />
           <h2
             className="text-xs font-medium uppercase tracking-wide text-xinkit-muted"
             id="utilities-heading"

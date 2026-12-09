@@ -32,7 +32,7 @@ export function AppHeader({
         <Menu aria-hidden="true" className="size-4" />
       </IconButton>
       <Link
-        className="text-sm font-semibold text-terminal-green md:hidden"
+        className="text-sm font-semibold text-terminal-blue md:hidden"
         to="/"
       >
         xinkit_

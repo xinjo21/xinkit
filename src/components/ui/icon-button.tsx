@@ -7,7 +7,7 @@ export function IconButton({
 }: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>) {
   return (
     <button
-      className={`inline-grid size-9 shrink-0 place-items-center border border-xinkit-border bg-transparent text-xinkit-muted transition-colors hover:bg-xinkit-raised hover:text-xinkit-text focus-visible:outline-2 focus-visible:outline-terminal-green ${className}`}
+      className={`inline-grid size-9 shrink-0 place-items-center border border-xinkit-border bg-transparent text-xinkit-muted transition-colors hover:bg-xinkit-raised hover:text-xinkit-text focus-visible:outline-2 focus-visible:outline-terminal-blue ${className}`}
       {...props}
     >
       {children}

@@ -4,7 +4,7 @@ The initial product scope is defined by the XinKit master development brief.
 This index groups implementation by the approved roadmap phases:
 
 - Phase 1: workspace shell and dashboard.
-- Phase 2: units, password, time, date, and megapixel tools.
+- Phase 2: units, password, time, date, megapixel, and color tools.
 - Phase 3: reference-rate currency conversion.
 - Phase 4: local image metadata and shutter-count inspection.
 - Phase 5: local metadata removal and output verification.
@@ -12,8 +12,8 @@ This index groups implementation by the approved roadmap phases:
 - Phase 7: installable offline application shell.
 - Phase 8: release quality and documentation.
 - UI foundation: in-app Manual page documenting navigation and keyboard shortcuts.
-- Future idea: a color generator with HEX input, contrast checking, and
-  combinations such as analogous, complementary, and shade palettes.
+- Color generator: HEX input and analogous, complementary, and shade palettes.
+- Contrast checker: WCAG text and background contrast evaluation.
 
 Potential developer, photography, videography, and general utility expansions
 remain future scope; these ideas are not implemented in Phase 0.

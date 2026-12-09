@@ -4,7 +4,7 @@
 @theme {
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --color-terminal-green: #8fcf91;
+  --color-terminal-blue: #78aef5;
   --color-xinkit-background: #18191b;
   --color-xinkit-surface: #202124;
   --color-xinkit-raised: #292a2e;
@@ -23,7 +23,7 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-terminal-green: #438c4b;
+  --color-terminal-blue: #315fa8;
   --color-xinkit-background: #f1f2f4;
   --color-xinkit-surface: #fafafa;
   --color-xinkit-raised: #e7e8eb;

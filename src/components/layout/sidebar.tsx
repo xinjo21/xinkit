@@ -25,7 +25,7 @@ export function Sidebar({ mobileOpen, closeMobile, collapsed }: SidebarProps) {
         } ${collapsed ? "md:w-16" : "md:w-60"}`}
       >
         <Link
-          className="mb-6 px-3 py-3 text-sm font-semibold text-terminal-green"
+          className="mb-6 px-3 py-3 text-sm font-semibold text-terminal-blue"
           to="/"
           onClick={closeMobile}
         >

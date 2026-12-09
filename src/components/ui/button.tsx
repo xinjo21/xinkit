@@ -4,7 +4,7 @@ type ButtonVariant = "primary" | "secondary" | "ghost";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-terminal-green bg-terminal-green text-xinkit-background hover:bg-terminal-green/90",
+    "border-terminal-blue bg-terminal-blue text-xinkit-background hover:bg-terminal-blue/90",
   secondary:
     "border-xinkit-border bg-xinkit-raised text-xinkit-text hover:border-xinkit-muted",
   ghost:
@@ -23,7 +23,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex min-h-9 items-center justify-center gap-2 border px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-green disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-9 items-center justify-center gap-2 border px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terminal-blue disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

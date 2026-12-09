@@ -2,8 +2,7 @@
 
 ## Current phase
 
-Phase 1 — Application foundation. Utility functionality is intentionally
-deferred until the UI is visually accepted and the user directs the next phase.
+Phase 2 — Core offline utilities. Phase 1 has been visually accepted.
 
 ## Completed
 
@@ -13,10 +12,12 @@ deferred until the UI is visually accepted and the user directs the next phase.
 - Added root-route unit/component and browser smoke tests.
 - Documented architecture, roadmap, decisions, feature inventory, and known
   compatibility boundaries.
+- Implemented unit, password, time, date, megapixel, and color utilities with
+  feature logic separated from React presentation.
 
 ## Pending
 
-- Review and accept the UI visually before starting utility implementation.
+- Currency conversion and photography metadata tools remain unimplemented.
 
 ## Modified areas
 
@@ -26,24 +27,23 @@ UI modules are organized in `src/app`, `src/components`, `src/config`, and
 `src/features`.
 Prettier and ESLint have explicit project configuration. Dark/light mode is
 available at the right of the header and persisted in local storage. Surfaces
-use neutral gray tokens, with a moderately vivid green accent. A color generator
-with contrast and palette combinations is recorded as a future idea. The sidebar
-no longer shows the "Local-first workspace" label.
+use neutral gray tokens, with a moderately vivid blue accent. The sidebar no
+longer shows the "Local-first workspace" label.
 
 ## UI direction
 
 - Keep the interface compact, terminal-inspired, and keyboard-first.
 - Use translucent, softly blurred surfaces with subtle borders; preserve
   readable contrast in dark and light themes.
-- Keep green sidebar group labels and the terminal-style utility navigator
+- Keep blue sidebar group labels and the terminal-style utility navigator
   directly above the bottom online/offline, date/time, and local-mode row.
 - Keep the dashboard free of the workspace breadcrumb, welcome heading, filter,
   and descriptive subtitle.
 - Support Vim-style prefix-then-key route shortcuts. Keep the prefix, timeout,
   and destination keys centralized and derive their behavior and all displayed
   hints, including the terminal prompt and Manual page, from that configuration.
-- The proposed HEX/color contrast and palette generator remains a future idea,
-  not current implementation scope.
+- Color palettes are available at `/utils/colors`; contrast checking has its own
+  route at `/utils/contrast`.
 
 ## Architectural decisions
 
@@ -57,9 +57,8 @@ no longer shows the "Local-first workspace" label.
 ## Known issues and blockers
 
 - Image format and shutter count capability is deliberately unverified.
-- Utility behavior is not implemented; feature routes are intentionally visual
-  placeholders.
-- Feature completeness and compatibility are not verified.
+- Currency conversion and image-related behavior are not implemented.
+- Phase 2 feature behavior is not test-verified per the user's testing policy.
 
 ## Testing results
 
@@ -71,9 +70,9 @@ Tests are intentionally not authored or run per user instruction.
 
 ## Recommended next steps
 
-Finish the Phase 1 surface treatment and visual review. After Phase 1 is accepted,
-agree on the next phase before implementing it. Keep feature logic in relevant
-folders and separate from view components. Do not author or run tests.
+Implement Phase 3 currency conversion after researching a reference-rate
+provider. Keep feature logic in relevant folders and separate from view
+components. Do not author or run tests.
 
 ## Rejected approaches
 

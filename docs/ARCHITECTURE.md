@@ -7,10 +7,8 @@ TypeScript. Feature UI is grouped under `src/features/<feature>`, shared
 primitives and application chrome under `src/components`, and route/config
 composition under `src/app` and `src/config`.
 
-The initial interface is a visual foundation: utility pages are placeholders
-until the user approves the UI. Build and review the UI before implementing
-utility behavior. When behavior is added, keep calculations and I/O in relevant
-feature folders, separate from React presentation.
+The application uses feature-oriented utility pages. Keep calculations and I/O
+in relevant feature folders, separate from React presentation.
 
 Use Tailwind utility classes for component styling. Keep global CSS to the
 Tailwind import, theme tokens, and truly global browser defaults. Use the
@@ -65,5 +63,6 @@ React. Use sanitized fixtures for any future image-format tests.
 ## Current UI foundation
 
 The shell, dashboard, utility catalog, navigation, command dialog, status bar,
-and shared primitives are separated into focused files. Utility routes currently
-render placeholders and contain no calculation or image-processing behavior.
+shared primitives, and feature pages are separated into focused files. Unit,
+password, time, date, and megapixel calculations run locally in the browser.
+Currency and image-processing routes remain placeholders.

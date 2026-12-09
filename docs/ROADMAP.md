@@ -13,25 +13,25 @@ the user changes that instruction.
       agent handoff documented.
 - [x] Formatting, lint, and production build checks pass.
 
-## [ ] Phase 1 — Application foundation
+## [x] Phase 1 — Application foundation
 
 - [x] Terminal-inspired tokens and persisted dark/light theme.
 - [x] Responsive shell, collapsible sidebar, compact header, status row, routes,
       dashboard cards, and command menu.
-- [x] Green sidebar group labels, bottom terminal navigator, configurable
+- [x] Blue sidebar group labels, bottom terminal navigator, configurable
       Vim-style navigation shortcuts, and in-app Manual.
 - [x] Apply the requested translucent, softly blurred surface treatment while
       maintaining readable contrast in both themes.
-- [ ] Review and accept the UI visually.
+- [x] Review and accept the UI visually.
 
-## [ ] Phase 2 — Core offline utilities
+## [x] Phase 2 — Core offline utilities
 
-- [ ] Unit conversion.
-- [ ] Password generator.
-- [ ] Time conversion.
-- [ ] Date calculator.
-- [ ] Megapixel calculator.
-- [ ] Preserve offline behavior and follow the project's testing restriction.
+- [x] Unit conversion.
+- [x] Password generator.
+- [x] Time conversion.
+- [x] Date calculator.
+- [x] Megapixel calculator.
+- [x] Preserve offline behavior and follow the project's testing restriction.
 
 ## [ ] Phase 3 — Currency conversion
 
@@ -69,8 +69,8 @@ the user changes that instruction.
 - [ ] Verify the production build and prepare release documentation.
 - [ ] Complete release acceptance within the user's testing policy.
 
-## Future idea — Color generator
+## Approved additional utility — Color generator
 
-- [ ] Explore HEX color input/generation, contrast checking, and analogous,
+- [x] Add HEX color input and analogous,
       complementary, and shade palettes.
-- [ ] Keep this idea out of implementation scope until separately approved.
+- [x] Add a separate WCAG contrast checker.

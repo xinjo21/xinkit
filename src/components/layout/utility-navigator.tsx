@@ -48,7 +48,7 @@ export function UtilityNavigator() {
       >
         <span
           aria-hidden="true"
-          className="shrink-0 text-xs text-terminal-green"
+          className="shrink-0 text-xs text-terminal-blue"
         >
           xin@xinkit:~$
         </span>
@@ -60,7 +60,7 @@ export function UtilityNavigator() {
           aria-autocomplete="list"
           aria-controls="utility-suggestions"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-xs text-xinkit-text caret-terminal-green outline-none placeholder:text-xinkit-muted"
+          className="min-w-0 flex-1 bg-transparent text-xs text-xinkit-text caret-terminal-blue outline-none placeholder:text-xinkit-muted"
           id="utility-navigator"
           onChange={(event) => {
             setQuery(event.currentTarget.value);
@@ -90,7 +90,7 @@ export function UtilityNavigator() {
                 aria-selected={index === activeIndex}
                 className={`flex cursor-pointer items-center justify-between px-3 py-2 text-xs ${
                   index === activeIndex
-                    ? "bg-xinkit-raised text-terminal-green"
+                    ? "bg-xinkit-raised text-terminal-blue"
                     : "text-xinkit-muted hover:bg-xinkit-raised"
                 }`}
                 id={`utility-option-${index}`}

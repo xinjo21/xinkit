@@ -14,11 +14,11 @@
   do not create component-level stylesheet systems.
 - **Theme:** Use a manually selected dark/light theme through semantic Tailwind
   tokens and persist the preference locally. Use neutral gray surfaces and a
-  moderately vivid green accent.
+  moderately vivid blue accent.
 - **Visual direction:** Keep the interface terminal-inspired and keyboard-first.
   Use translucent surfaces, subtle borders, and backdrop blur for a restrained
   glass effect, while keeping text legible over both themes. Keep sidebar group
-  labels green. The dashboard should stay compact without the workspace
+  labels blue. The dashboard should stay compact without the workspace
   breadcrumb, welcome heading, utility filter, or descriptive subtitle.
 - **Navigation and status:** Keep the terminal-style utility navigator directly
   above the bottom online/offline, date/time, and local-mode status row. Show
@@ -26,9 +26,9 @@
   timeout, and destination keys centrally; derive displayed hints and manual
   instructions from that configuration. Include an in-app manual that explains
   the “go to” prefix, each binding, and other navigation and workspace controls.
-- **Future feature idea:** Consider a color generator for HEX colors, contrast
-  checks, and analogous, complementary, and shade palettes. This remains future
-  scope until separately requested.
+- **Color tools:** Keep HEX palette generation and WCAG contrast checking as
+  separate utilities. The user approved both, with contrast available from its
+  own navigation destination.
 - **Formatting and linting:** Keep Prettier options explicit in
   `.prettierrc.json` and use ESLint flat config for JavaScript and TypeScript.
 - **Testing policy:** Do not author or run tests unless the user changes this

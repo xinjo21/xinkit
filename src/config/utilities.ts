@@ -3,11 +3,12 @@ import {
   Clock3,
   Coins,
   BookOpen,
+  Contrast,
   FileImage,
   Gauge,
-  History,
   KeyRound,
   LayoutDashboard,
+  Palette,
   Ruler,
   Settings,
   Shield,
@@ -16,7 +17,12 @@ import {
 } from "lucide-react";
 
 export type UtilityGroup =
-  "Workspace" | "Conversion" | "Utilities" | "Photography" | "Settings";
+  | "Workspace"
+  | "Conversion"
+  | "Utilities"
+  | "Design"
+  | "Photography"
+  | "Settings";
 
 export const navigationShortcut = {
   prefix: "g",
@@ -57,14 +63,6 @@ export const utilities: Utility[] = [
     group: "Workspace",
     icon: Star,
     shortcutKey: "f",
-  },
-  {
-    name: "History",
-    description: "Recently used tools",
-    path: "/history",
-    group: "Workspace",
-    icon: History,
-    shortcutKey: "r",
   },
   {
     name: "Manual",
@@ -115,6 +113,22 @@ export const utilities: Utility[] = [
     shortcutKey: "p",
   },
   {
+    name: "Color generator",
+    description: "Generate analogous, complementary, and shade palettes",
+    path: "/utils/colors",
+    group: "Design",
+    icon: Palette,
+    shortcutKey: "o",
+  },
+  {
+    name: "Contrast checker",
+    description: "Check text and background contrast",
+    path: "/utils/contrast",
+    group: "Design",
+    icon: Contrast,
+    shortcutKey: "a",
+  },
+  {
     name: "Image metadata",
     description: "Inspect local image metadata",
     path: "/photo/exif",
@@ -152,6 +166,7 @@ export const navigationGroups: UtilityGroup[] = [
   "Workspace",
   "Conversion",
   "Utilities",
+  "Design",
   "Photography",
   "Settings",
 ];

@@ -44,7 +44,7 @@ export function CommandMenu({ open, onClose }: CommandMenuProps) {
               ({ name, description, path, icon: Icon, shortcutKey }) => (
                 <Command.Item
                   key={path}
-                  className="flex cursor-pointer items-center gap-3 px-2 py-2.5 text-xs aria-selected:bg-xinkit-raised aria-selected:text-terminal-green"
+                  className="flex cursor-pointer items-center gap-3 px-2 py-2.5 text-xs aria-selected:bg-xinkit-raised aria-selected:text-terminal-blue"
                   onSelect={() => {
                     navigate(path);
                     onClose();

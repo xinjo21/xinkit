@@ -18,7 +18,7 @@ export function ManualPage() {
 
       <section aria-labelledby="keyboard-heading" className="space-y-3">
         <h2
-          className="text-xs font-medium uppercase tracking-wide text-terminal-green"
+          className="text-xs font-medium uppercase tracking-wide text-terminal-blue"
           id="keyboard-heading"
         >
           Keyboard navigation
@@ -50,7 +50,7 @@ export function ManualPage() {
 
       <section aria-labelledby="search-heading" className="space-y-3">
         <h2
-          className="text-xs font-medium uppercase tracking-wide text-terminal-green"
+          className="text-xs font-medium uppercase tracking-wide text-terminal-blue"
           id="search-heading"
         >
           Find a utility
@@ -72,7 +72,7 @@ export function ManualPage() {
 
       <section aria-labelledby="workspace-heading" className="space-y-3">
         <h2
-          className="text-xs font-medium uppercase tracking-wide text-terminal-green"
+          className="text-xs font-medium uppercase tracking-wide text-terminal-blue"
           id="workspace-heading"
         >
           Workspace controls
@@ -91,8 +91,8 @@ export function ManualPage() {
       </section>
 
       <p className="text-xs text-xinkit-muted">
-        Utility pages are currently visual placeholders; their tools are not yet
-        functional.
+        Unit, time, date, password, color palette, contrast, and megapixel tools
+        calculate in your browser. Generated passwords are not saved.
       </p>
     </div>
   );

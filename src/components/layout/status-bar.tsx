@@ -21,7 +21,7 @@ export function StatusBar() {
     <footer className="flex min-h-7 items-center justify-between gap-3 border-t border-xinkit-border/70 bg-xinkit-raised/75 px-3 text-xs text-xinkit-muted backdrop-blur-md sm:px-4">
       <span className="flex items-center gap-2">
         <span
-          className={`size-2 rounded-full ${online ? "bg-terminal-green" : "bg-xinkit-warning"}`}
+          className={`size-2 rounded-full ${online ? "bg-terminal-blue" : "bg-xinkit-warning"}`}
         />
         {online ? "ONLINE" : "OFFLINE"}
       </span>
