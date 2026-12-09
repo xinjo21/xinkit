@@ -151,8 +151,8 @@ export const utilities: Utility[] = [
 export const navigationGroups: UtilityGroup[] = [
   "Workspace",
   "Conversion",
+  "Photography",
   "Utilities",
   "Design",
-  "Photography",
   "Settings",
 ];
