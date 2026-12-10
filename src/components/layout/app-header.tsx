@@ -39,7 +39,7 @@ export function AppHeader({
       </Link>
       <IconButton
         aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-        className="hidden 2xl:inline-grid"
+        className="hidden! lg:inline-grid!"
         onClick={toggleSidebar}
       >
         {sidebarCollapsed ? (
