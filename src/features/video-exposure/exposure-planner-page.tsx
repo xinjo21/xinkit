@@ -7,191 +7,217 @@ import {
 import { PageHeading } from "../../components/ui/page-heading";
 import { Panel } from "../../components/ui/panel";
 import {
-  calculateExposurePlan,
-  type ExposureSettings,
-  type ShutterMode,
+  formatShutterTime,
+  getNearestNdFilter,
+  ndStopsForShutterChange,
+  parseShutterTime,
+  shutterTimeFromAngle,
+  shutterTimeWithNd,
+  type NdCalculationMode,
 } from "./exposure-planner";
 
-type ExposureInputSettings = Record<keyof ExposureSettings, string>;
+function isPositiveNumber(value: string) {
+  return (
+    value.trim() !== "" && Number.isFinite(Number(value)) && Number(value) > 0
+  );
+}
 
-function ExposureFields({
-  heading,
-  settings,
+function NumericField({
+  label,
+  value,
   onChange,
-  shutterLabel,
+  min = "0.001",
+  type = "number",
 }: {
-  heading: string;
-  settings: ExposureInputSettings;
-  onChange: (settings: ExposureInputSettings) => void;
-  shutterLabel: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  min?: string;
+  type?: "number" | "text";
 }) {
   return (
-    <fieldset className="space-y-4">
-      <legend className="mb-3 text-sm font-medium text-xinkit-text">
-        {heading}
-      </legend>
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="ISO">
-          <TextInput
-            min="1"
-            onChange={(event) =>
-              onChange({ ...settings, iso: event.target.value })
-            }
-            type="number"
-            value={settings.iso}
-          />
-        </Field>
-        <Field label="Aperture (f/)">
-          <TextInput
-            min="0.1"
-            onChange={(event) =>
-              onChange({ ...settings, aperture: event.target.value })
-            }
-            step="0.1"
-            type="number"
-            value={settings.aperture}
-          />
-        </Field>
-        <Field label={shutterLabel}>
-          <TextInput
-            min="0.1"
-            onChange={(event) =>
-              onChange({ ...settings, shutter: event.target.value })
-            }
-            step="any"
-            type="number"
-            value={settings.shutter}
-          />
-        </Field>
-      </div>
-    </fieldset>
+    <Field label={label}>
+      <TextInput
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={type === "text" ? "1/1000 or 2 s" : undefined}
+        {...(type === "number" ? { min, step: "any" } : {})}
+        type={type}
+        value={value}
+      />
+    </Field>
   );
 }
 
 export function ExposurePlannerPage() {
-  const [mode, setMode] = useState<ShutterMode>("angle");
+  const [ndMode, setNdMode] = useState<NdCalculationMode>("shutter-from-nd");
+  const [baseShutter, setBaseShutter] = useState("1/48");
+  const [ndStops, setNdStops] = useState("3");
+  const [targetShutter, setTargetShutter] = useState("1/6");
+  const baseShutterTime = parseShutterTime(baseShutter);
+  const targetShutterTime = parseShutterTime(targetShutter);
+  const validBaseShutter = baseShutterTime !== null;
+  const ndInputIsValid =
+    validBaseShutter &&
+    (ndMode === "shutter-from-nd"
+      ? ndStops.trim() !== "" &&
+        Number.isFinite(Number(ndStops)) &&
+        Number(ndStops) >= 0
+      : targetShutterTime !== null);
+  const calculatedNdStops =
+    ndInputIsValid &&
+    ndMode === "nd-from-shutter" &&
+    baseShutterTime !== null &&
+    targetShutterTime !== null
+      ? ndStopsForShutterChange(baseShutterTime, targetShutterTime)
+      : null;
+  const calculatedShutter =
+    ndInputIsValid && ndMode === "shutter-from-nd" && baseShutterTime !== null
+      ? shutterTimeWithNd(baseShutterTime, Number(ndStops))
+      : null;
+  const ndResultIsValid =
+    (calculatedNdStops === null || Number.isFinite(calculatedNdStops)) &&
+    (calculatedShutter === null ||
+      (Number.isFinite(calculatedShutter) && calculatedShutter > 0));
+
   const [frameRate, setFrameRate] = useState("24");
-  const [scene, setScene] = useState<ExposureInputSettings>({
-    iso: "800",
-    aperture: "5.6",
-    shutter: "180",
-  });
-  const [desired, setDesired] = useState<ExposureInputSettings>({
-    iso: "800",
-    aperture: "2.8",
-    shutter: "180",
-  });
-  const shutterLabel =
-    mode === "angle" ? "Shutter angle (°)" : "Shutter time (seconds)";
-  const valid =
-    [scene, desired].every(
-      ({ iso, aperture, shutter }) =>
-        iso.trim() !== "" &&
-        Number.isFinite(Number(iso)) &&
-        Number(iso) > 0 &&
-        aperture.trim() !== "" &&
-        Number.isFinite(Number(aperture)) &&
-        Number(aperture) > 0 &&
-        shutter.trim() !== "" &&
-        Number.isFinite(Number(shutter)) &&
-        Number(shutter) > 0,
-    ) &&
-    frameRate.trim() !== "" &&
-    Number.isFinite(Number(frameRate)) &&
-    Number(frameRate) > 0;
-  const plan = valid
-    ? calculateExposurePlan(
-        {
-          iso: Number(scene.iso),
-          aperture: Number(scene.aperture),
-          shutter: Number(scene.shutter),
-        },
-        {
-          iso: Number(desired.iso),
-          aperture: Number(desired.aperture),
-          shutter: Number(desired.shutter),
-        },
-        mode,
-        Number(frameRate),
-      )
+  const [shutterAngle, setShutterAngle] = useState("180");
+  const videoShutterIsValid =
+    isPositiveNumber(frameRate) && isPositiveNumber(shutterAngle);
+  const videoShutter = videoShutterIsValid
+    ? shutterTimeFromAngle(Number(shutterAngle), Number(frameRate))
     : null;
+  const videoShutterResultIsValid =
+    videoShutter !== null && Number.isFinite(videoShutter) && videoShutter > 0;
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6">
       <PageHeading
-        description="Compare exposure settings and estimate ND strength locally. This is an exposure-equivalence planner, not a camera-specific auto-exposure simulator."
+        description="Calculate ND filter adjustments and video shutter speeds."
         path="video/exposure"
-        title="Exposure planner"
+        title="Exposure calculator"
       />
+
       <Panel className="space-y-6 p-5 sm:p-6">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Shutter input">
-            <SelectInput
-              onChange={(event) => setMode(event.target.value as ShutterMode)}
-              value={mode}
-            >
-              <option value="angle">Shutter angle</option>
-              <option value="speed">Shutter speed (seconds)</option>
-            </SelectInput>
-          </Field>
-          <Field label="Frame rate (fps)">
-            <TextInput
-              min="0.1"
-              onChange={(event) => setFrameRate(event.target.value)}
-              step="any"
-              type="number"
-              value={frameRate}
-            />
-          </Field>
+        <div className="space-y-2">
+          <h2 className="text-sm font-medium text-xinkit-text">
+            ND filter calculation
+          </h2>
+          <p className="text-xs leading-relaxed text-xinkit-muted">
+            Calculate a longer shutter time from an ND filter, or calculate the
+            ND strength needed for a target shutter time.
+          </p>
         </div>
-        <p className="text-xs leading-relaxed text-xinkit-muted">
-          Shutter angle converts to exposure time using frame rate. For example,
-          180° at 24 fps is 1/48 second.
-        </p>
-        <ExposureFields
-          heading="Metered scene (without ND)"
-          onChange={setScene}
-          settings={scene}
-          shutterLabel={shutterLabel}
-        />
-        <div className="border-t border-xinkit-border pt-5">
-          <ExposureFields
-            heading="Desired settings"
-            onChange={setDesired}
-            settings={desired}
-            shutterLabel={shutterLabel}
+        <Field label="Calculate">
+          <SelectInput
+            onChange={(event) =>
+              setNdMode(event.target.value as NdCalculationMode)
+            }
+            value={ndMode}
+          >
+            <option value="shutter-from-nd">
+              Shutter time from ND strength
+            </option>
+            <option value="nd-from-shutter">
+              ND strength from shutter times
+            </option>
+          </SelectInput>
+        </Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <NumericField
+            label="Shutter without ND"
+            onChange={setBaseShutter}
+            type="text"
+            value={baseShutter}
+          />
+          {ndMode === "shutter-from-nd" ? (
+            <NumericField
+              label="ND filter strength (stops)"
+              min="0"
+              onChange={setNdStops}
+              value={ndStops}
+            />
+          ) : (
+            <NumericField
+              label="Target shutter with ND"
+              onChange={setTargetShutter}
+              type="text"
+              value={targetShutter}
+            />
+          )}
+        </div>
+        <section
+          aria-live="polite"
+          className="space-y-2 border border-xinkit-border bg-xinkit-raised p-4"
+        >
+          <h3 className="text-xs font-medium text-xinkit-text">ND result</h3>
+          {!ndInputIsValid || !ndResultIsValid ? (
+            <p className="text-xs text-xinkit-muted">
+              Enter positive finite shutter times and a non-negative ND
+              strength.
+            </p>
+          ) : ndMode === "shutter-from-nd" && calculatedShutter !== null ? (
+            <p className="text-sm font-semibold text-terminal-blue">
+              {formatShutterTime(calculatedShutter)} with {Number(ndStops)}{" "}
+              stops of ND
+            </p>
+          ) : calculatedNdStops !== null && calculatedNdStops >= 0 ? (
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-terminal-blue">
+                {calculatedNdStops.toFixed(2)} stops of ND · approximately ND{" "}
+                {(calculatedNdStops * 0.3).toFixed(2)} density
+              </p>
+              {calculatedNdStops >= 0.5 && (
+                <p className="text-xs text-xinkit-muted">
+                  Nearest common filter:{" "}
+                  {getNearestNdFilter(calculatedNdStops).label}.
+                </p>
+              )}
+            </div>
+          ) : (
+            <p className="text-xs text-xinkit-muted">
+              The target shutter time is{" "}
+              {Math.abs(calculatedNdStops ?? 0).toFixed(2)} stops faster. An ND
+              filter cannot increase exposure.
+            </p>
+          )}
+        </section>
+      </Panel>
+
+      <Panel className="space-y-6 p-5 sm:p-6">
+        <div className="space-y-2">
+          <h2 className="text-sm font-medium text-xinkit-text">
+            Video shutter speed
+          </h2>
+          <p className="text-xs leading-relaxed text-xinkit-muted">
+            Calculate shutter time from frame rate and shutter angle.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <NumericField
+            label="Frame rate (fps)"
+            onChange={setFrameRate}
+            value={frameRate}
+          />
+          <NumericField
+            label="Shutter angle (degrees)"
+            onChange={setShutterAngle}
+            value={shutterAngle}
           />
         </div>
         <section
           aria-live="polite"
-          className="space-y-3 border border-xinkit-border bg-xinkit-raised p-4"
+          className="space-y-2 border border-xinkit-border bg-xinkit-raised p-4"
         >
-          <h2 className="text-sm font-medium text-xinkit-text">
-            ND filter estimate
-          </h2>
-          {!plan ? (
+          <h3 className="text-xs font-medium text-xinkit-text">
+            Calculated shutter speed
+          </h3>
+          {!videoShutterResultIsValid || videoShutter === null ? (
             <p className="text-xs text-xinkit-muted">
-              Enter positive values for every exposure setting.
-            </p>
-          ) : plan.nearestFilter ? (
-            <>
-              <p className="text-lg font-semibold text-terminal-blue">
-                {plan.ndStops.toFixed(2)} stops · {plan.nearestFilter.label}
-              </p>
-              <p className="text-xs text-xinkit-muted">
-                Nearest common filter: ND {plan.nearestFilter.density} density (
-                {plan.nearestFilter.stops} stops). The exact estimate may fall
-                between standard filters.
-              </p>
-            </>
-          ) : plan.ndStops >= -0.5 ? (
-            <p className="text-lg font-semibold text-terminal-blue">
-              No ND filter needed
+              Enter positive finite values for frame rate and shutter angle.
             </p>
           ) : (
-            <p className="text-xs text-xinkit-muted">
-              The desired settings need {Math.abs(plan.ndStops).toFixed(2)} more
-              stops of exposure; an ND filter would reduce exposure further.
+            <p className="text-sm font-semibold text-terminal-blue">
+              {formatShutterTime(videoShutter)}
             </p>
           )}
         </section>
