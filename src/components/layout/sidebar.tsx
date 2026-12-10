@@ -14,15 +14,15 @@ export function Sidebar({ mobileOpen, closeMobile, collapsed }: SidebarProps) {
       {mobileOpen && (
         <button
           aria-label="Close navigation"
-          className="fixed inset-0 z-30 bg-black/60 md:hidden"
+          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
           onClick={closeMobile}
         />
       )}
       <aside
         aria-label="Main navigation"
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-y-auto border-r border-xinkit-border/80 bg-xinkit-surface/80 p-3 backdrop-blur-xl transition-all md:static md:z-auto md:h-full md:shrink-0 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-y-auto border-r border-xinkit-border/80 bg-xinkit-surface/80 p-3 backdrop-blur-xl transition-all lg:static lg:z-auto lg:h-full lg:shrink-0 lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
-        } ${collapsed ? "md:w-16" : "md:w-60"}`}
+        } ${collapsed ? "lg:w-16" : "lg:w-60"}`}
       >
         <Link
           className="mb-6 px-3 py-3 text-sm font-semibold text-terminal-blue"

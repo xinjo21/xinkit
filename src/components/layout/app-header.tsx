@@ -26,20 +26,20 @@ export function AppHeader({
     <header className="flex h-14 shrink-0 items-center gap-3 border-b border-xinkit-border/80 bg-xinkit-background/75 px-3 backdrop-blur-xl sm:px-5">
       <IconButton
         aria-label="Open navigation"
-        className="md:hidden"
+        className="lg:hidden"
         onClick={openNavigation}
       >
         <Menu aria-hidden="true" className="size-4" />
       </IconButton>
       <Link
-        className="text-sm font-semibold text-terminal-blue md:hidden"
+        className="text-sm font-semibold text-terminal-blue lg:hidden"
         to="/"
       >
         xinkit_
       </Link>
       <IconButton
         aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-        className="hidden md:inline-grid"
+        className="hidden 2xl:inline-grid"
         onClick={toggleSidebar}
       >
         {sidebarCollapsed ? (
@@ -51,18 +51,19 @@ export function AppHeader({
       {pathname !== "/" && (
         <p
           aria-label="Current location"
-          className="truncate text-xs text-xinkit-muted"
+          className="min-w-0 truncate text-xs text-xinkit-muted"
         >
           ~{pathname.slice(1)}
         </p>
       )}
       <button
-        className="ml-auto flex h-9 min-w-40 items-center gap-2 border border-xinkit-border/80 bg-xinkit-surface/65 px-3 text-xs text-xinkit-muted backdrop-blur-md hover:text-xinkit-text sm:min-w-56"
+        aria-label="Find a utility"
+        className="ml-auto flex size-9 shrink-0 items-center justify-center gap-2 border border-xinkit-border/80 bg-xinkit-surface/65 px-0 text-xs text-xinkit-muted backdrop-blur-md hover:text-xinkit-text sm:h-9 sm:w-auto sm:min-w-56 sm:justify-start sm:px-3"
         onClick={openCommandMenu}
       >
-        <Search aria-hidden="true" className="size-4" />
+        <Search aria-hidden="true" className="size-4 shrink-0" />
         <span className="hidden sm:inline">Find a utility</span>
-        <kbd className="ml-auto border border-xinkit-border px-1.5 py-0.5 text-xs">
+        <kbd className="ml-auto hidden border border-xinkit-border px-1.5 py-0.5 text-xs sm:inline">
           ⌘ K
         </kbd>
       </button>
