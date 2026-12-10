@@ -10,6 +10,11 @@ composition under `src/app` and `src/config`.
 The application uses feature-oriented utility pages. Keep calculations and I/O
 in relevant feature folders, separate from React presentation.
 
+Production builds provide an installable PWA with a precached application shell.
+Keep large WebAssembly binaries and runtime API responses outside the shell
+cache; utility calculations and user files remain local, while currency rates
+still require the network.
+
 Use Tailwind utility classes for component styling. Keep global CSS to the
 Tailwind import, theme tokens, and truly global browser defaults. Use the
 project's shared UI components for repeated controls and composition.

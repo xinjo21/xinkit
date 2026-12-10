@@ -64,8 +64,8 @@
   before promising camera compatibility in Phase 4.
 - Confirm lossless and selective metadata-removal coverage by format before
   Phase 5.
-- Define browser support targets and CSP deployment constraints before PWA and
-  release hardening.
+- PWA support targets current evergreen Chrome, Edge, Firefox, and Safari. The
+  deployment serves the app from the HTTPS site root without a custom CSP.
 
 ## Phase 4
 
@@ -105,3 +105,17 @@
   application until they are useful for the current toolkit.
 - Stop recording utility visits. Preserve existing local favorites and visit
   records without reading, changing, or deleting them in the application.
+
+## Phase 7
+
+- **PWA and deployment:** Serve from the HTTPS site root and target current
+  evergreen Chrome, Edge, Firefox, and Safari. No custom CSP is configured.
+- **Offline behavior:** Precache the built app shell and route chunks, but not
+  the 27 MB ExifTool WebAssembly binary or currency responses. Offline use does
+  not imply that currency rates or ExifTool-backed metadata are available.
+- **Updates:** Prompt before activating a new application version so an update
+  does not unexpectedly discard in-progress utility input.
+- **Performance:** Lazy-load utility routes and the command menu. Add workers
+  only when runtime profiling demonstrates a main-thread workload that
+  justifies them; the current build-size measurement alone does not establish
+  that need.

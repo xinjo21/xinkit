@@ -2,8 +2,8 @@
 
 ## Current phase
 
-Phases 0–6 are implemented. Phases 1 and 2 have been visually accepted; Phases
-5 and 6 have not received a manual browser acceptance pass.
+Phases 0–7 are implemented. Phases 1 and 2 have been visually accepted; Phases
+5–7 have not received a manual browser acceptance pass.
 
 ## Completed
 
@@ -23,10 +23,15 @@ Phases 0–6 are implemented. Phases 1 and 2 have been visually accepted; Phases
   history, workspace settings, and command-palette shortcuts. Favorites and
   utility history are archived from the UI; their implementation and existing
   local records are retained. The app no longer records utility visits.
+- Added a root-scoped PWA manifest, precached offline shell, prompted updates,
+  and lazy-loaded utility routes and command menu. The ExifTool WebAssembly
+  binary is not precached.
 
 ## Pending
 
 - Metadata exports remain a future feature.
+- Phase 8 accessibility, security, browser, responsive, and release review
+  remains pending.
 
 ## Modified areas
 
@@ -79,7 +84,8 @@ Tests are intentionally not authored or run per user instruction.
 
 ## Recommended next steps
 
-Continue with Phase 7 — PWA and optimization. Do not author or run tests.
+Continue with Phase 8 — quality assurance and release. Do not author or run
+tests.
 
 ## Rejected approaches
 

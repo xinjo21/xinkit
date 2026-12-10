@@ -93,6 +93,41 @@ export function ManualPage() {
           </Panel>
         </section>
 
+        <section aria-labelledby="install-heading" className="space-y-2">
+          <h2
+            className="text-xs font-medium uppercase tracking-wide text-terminal-blue"
+            id="install-heading"
+          >
+            Install XinKit
+          </h2>
+          <Panel className="space-y-3 p-3">
+            <p className="text-xs leading-relaxed text-xinkit-muted">
+              Open the deployed XinKit site over HTTPS, then install it from
+              your browser:
+            </p>
+            <ul className="list-disc space-y-1 pl-5 text-xs leading-relaxed text-xinkit-muted">
+              <li>
+                <span className="text-xinkit-text">Chrome or Edge:</span> use
+                the install icon in the address bar, or choose the install
+                option from the browser menu.
+              </li>
+              <li>
+                <span className="text-xinkit-text">Safari on Mac:</span> choose
+                Share, then Add to Dock.
+              </li>
+              <li>
+                <span className="text-xinkit-text">iPhone or iPad:</span> in
+                Safari, tap Share, choose Add to Home Screen, then tap Add.
+              </li>
+            </ul>
+            <p className="text-xs leading-relaxed text-xinkit-muted">
+              Open XinKit online once so its app shell can be cached. Currency
+              rates still need an internet connection. When an update is
+              available, choose Update now or Later in XinKit.
+            </p>
+          </Panel>
+        </section>
+
         <p className="text-xs text-xinkit-muted">
           Unit, time, date, password, color palette, contrast, and megapixel
           tools calculate in your browser. Currency conversion retrieves

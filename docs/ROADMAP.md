@@ -58,11 +58,14 @@ the user changes that instruction.
 - Favorites and history are currently archived from the UI; their code and
   existing local records are preserved.
 
-## [ ] Phase 7 — PWA and optimization
+## [x] Phase 7 — PWA and optimization
 
-- [ ] Add manifest, service worker, safe offline shell, and update flow.
-- [ ] Lazy-load features and use workers where measured work justifies them.
-- [ ] Measure and address performance.
+- [x] Add a manifest, service worker, precached app shell, and prompted update
+      flow.
+- [x] Lazy-load utility routes and the command menu; defer workers until runtime
+      profiling justifies them.
+- [x] Measure and improve startup loading with route-level splitting. The entry
+      JavaScript is still above Vite's 500 kB warning threshold.
 
 ## [ ] Phase 8 — Quality assurance and release
 

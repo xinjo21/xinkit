@@ -1,14 +1,21 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Outlet } from "react-router";
 import { WorkspaceContext } from "../../app/workspace-context";
 import { database } from "../../database/database";
 import { savePreference } from "../../database/workspace-data";
 import { AppHeader } from "./app-header";
-import { CommandMenu } from "./command-menu";
 import { Sidebar } from "./sidebar";
 import { StatusBar } from "./status-bar";
 import type { Theme } from "./theme-toggle";
 import { UtilityNavigator } from "./utility-navigator";
+import { PwaUpdateNotice } from "./pwa-update-notice";
+import { Spinner } from "../ui/spinner";
+
+const CommandMenu = lazy(() =>
+  import("./command-menu").then((module) => ({
+    default: module.CommandMenu,
+  })),
+);
 
 const themeStorageKey = "xinkit:theme";
 
@@ -96,14 +103,25 @@ export function AppShell() {
             className="mx-auto min-h-0 w-full max-w-7xl flex-1 overflow-y-auto p-4 focus-visible:outline-2 focus-visible:outline-terminal-blue sm:p-6 lg:p-8"
             tabIndex={0}
           >
-            <Outlet />
+            <PwaUpdateNotice />
+            <Suspense
+              fallback={
+                <div className="flex items-center justify-center p-6">
+                  <Spinner label="Loading utility" />
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
           </main>
           <div className="z-20 shrink-0">
             <UtilityNavigator />
             <StatusBar />
           </div>
         </div>
-        <CommandMenu open={commandMenuOpen} onClose={closeCommandMenu} />
+        <Suspense fallback={null}>
+          <CommandMenu open={commandMenuOpen} onClose={closeCommandMenu} />
+        </Suspense>
       </div>
     </WorkspaceContext.Provider>
   );

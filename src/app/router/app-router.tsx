@@ -1,19 +1,26 @@
-import { Fragment, lazy, Suspense, useEffect, type ReactNode } from "react";
+import { Fragment, lazy, useEffect, type ReactNode } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { AppShell } from "../../components/layout/app-shell";
 import { utilities } from "../../config/utilities";
-import { DatePage } from "../../features/date/date-page";
 import { DashboardPage } from "../../features/dashboard/dashboard-page";
-import { ColorsPage } from "../../features/colors/colors-page";
-import { ContrastCheckerPage } from "../../features/colors/contrast-checker-page";
-import { MegapixelsPage } from "../../features/megapixels/megapixels-page";
-import { PasswordPage } from "../../features/password/password-page";
-import { UtilityPlaceholder } from "../../features/placeholder/utility-placeholder";
-import { ManualPage } from "../../features/manual/manual-page";
-import { TimePage } from "../../features/time/time-page";
-import { UnitsPage } from "../../features/units/units-page";
-import { Spinner } from "../../components/ui/spinner";
-import { SettingsPage } from "../../features/workspace/settings-page";
+
+const UtilityPlaceholder = lazy(() =>
+  import("../../features/placeholder/utility-placeholder").then((module) => ({
+    default: module.UtilityPlaceholder,
+  })),
+);
+
+const ManualPage = lazy(() =>
+  import("../../features/manual/manual-page").then((module) => ({
+    default: module.ManualPage,
+  })),
+);
+
+const SettingsPage = lazy(() =>
+  import("../../features/workspace/settings-page").then((module) => ({
+    default: module.SettingsPage,
+  })),
+);
 
 const ExposurePlannerPage = lazy(() =>
   import("../../features/video-exposure/exposure-planner-page").then(
@@ -26,6 +33,48 @@ const ExposurePlannerPage = lazy(() =>
 const CurrencyPage = lazy(() =>
   import("../../features/currency/currency-page").then((module) => ({
     default: module.CurrencyPage,
+  })),
+);
+
+const UnitsPage = lazy(() =>
+  import("../../features/units/units-page").then((module) => ({
+    default: module.UnitsPage,
+  })),
+);
+
+const TimePage = lazy(() =>
+  import("../../features/time/time-page").then((module) => ({
+    default: module.TimePage,
+  })),
+);
+
+const DatePage = lazy(() =>
+  import("../../features/date/date-page").then((module) => ({
+    default: module.DatePage,
+  })),
+);
+
+const PasswordPage = lazy(() =>
+  import("../../features/password/password-page").then((module) => ({
+    default: module.PasswordPage,
+  })),
+);
+
+const ColorsPage = lazy(() =>
+  import("../../features/colors/colors-page").then((module) => ({
+    default: module.ColorsPage,
+  })),
+);
+
+const ContrastCheckerPage = lazy(() =>
+  import("../../features/colors/contrast-checker-page").then((module) => ({
+    default: module.ContrastCheckerPage,
+  })),
+);
+
+const MegapixelsPage = lazy(() =>
+  import("../../features/megapixels/megapixels-page").then((module) => ({
+    default: module.MegapixelsPage,
   })),
 );
 
@@ -90,17 +139,9 @@ export function AppRouter() {
         <Route
           path="convert/currency"
           element={
-            <Suspense
-              fallback={
-                <div className="flex items-center justify-center p-6">
-                  <Spinner label="Loading currency conversion" />
-                </div>
-              }
-            >
-              <SearchParamKey>
-                <CurrencyPage />
-              </SearchParamKey>
-            </Suspense>
+            <SearchParamKey>
+              <CurrencyPage />
+            </SearchParamKey>
           }
         />
         <Route
@@ -137,49 +178,10 @@ export function AppRouter() {
         />
         <Route path="utils/colors" element={<ColorsPage />} />
         <Route path="utils/contrast" element={<ContrastCheckerPage />} />
-        <Route
-          path="photo/exif"
-          element={
-            <Suspense
-              fallback={
-                <div className="flex items-center justify-center p-6">
-                  <Spinner label="Loading image metadata inspector" />
-                </div>
-              }
-            >
-              <ImageMetadataPage />
-            </Suspense>
-          }
-        />
+        <Route path="photo/exif" element={<ImageMetadataPage />} />
         <Route path="video/metadata" element={<UtilityPlaceholder />} />
-        <Route
-          path="video/exposure"
-          element={
-            <Suspense
-              fallback={
-                <div className="flex items-center justify-center p-6">
-                  <Spinner label="Loading exposure planner" />
-                </div>
-              }
-            >
-              <ExposurePlannerPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="photo/strip"
-          element={
-            <Suspense
-              fallback={
-                <div className="flex items-center justify-center p-6">
-                  <Spinner label="Loading metadata removal" />
-                </div>
-              }
-            >
-              <ImageStripPage />
-            </Suspense>
-          }
-        />
+        <Route path="video/exposure" element={<ExposurePlannerPage />} />
+        <Route path="photo/strip" element={<ImageStripPage />} />
         <Route path="photo/megapixels" element={<MegapixelsPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="*" element={<UtilityPlaceholder />} />
