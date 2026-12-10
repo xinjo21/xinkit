@@ -10,6 +10,7 @@ import {
 } from "../../components/ui/form-controls";
 import { PageHeading } from "../../components/ui/page-heading";
 import { Panel } from "../../components/ui/panel";
+import { Spinner } from "../../components/ui/spinner";
 import {
   fetchCurrencies,
   fetchExchangeRate,
@@ -381,9 +382,9 @@ export function CurrencyPage() {
                   key={target}
                 >
                   {rate.refreshing && (
-                    <p aria-live="polite" className="text-xs text-xinkit-muted">
-                      Loading {base} to {target} reference rate…
-                    </p>
+                    <Spinner
+                      label={`Loading ${base} to ${target} reference rate`}
+                    />
                   )}
                   {(rate.error || (!online && rate.cached)) && (
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-xinkit-warning">
@@ -441,11 +442,7 @@ export function CurrencyPage() {
             })}
           </section>
         )}
-        {currenciesLoading && online && (
-          <p aria-live="polite" className="text-xs text-xinkit-muted">
-            Loading currencies…
-          </p>
-        )}
+        {currenciesLoading && online && <Spinner label="Loading currencies" />}
         {!online && currencies.length === 0 && (
           <p aria-live="polite" className="text-xs text-xinkit-warning">
             No saved currency list is available while offline. Reconnect to load

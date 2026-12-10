@@ -12,6 +12,7 @@ import { UtilityPlaceholder } from "../../features/placeholder/utility-placehold
 import { ManualPage } from "../../features/manual/manual-page";
 import { TimePage } from "../../features/time/time-page";
 import { UnitsPage } from "../../features/units/units-page";
+import { Spinner } from "../../components/ui/spinner";
 
 const ExposurePlannerPage = lazy(() =>
   import("../../features/video-exposure/exposure-planner-page").then(
@@ -85,9 +86,9 @@ export function AppRouter() {
           element={
             <Suspense
               fallback={
-                <p className="text-xs text-xinkit-muted" role="status">
-                  Loading currency conversion…
-                </p>
+                <div className="flex items-center justify-center p-6">
+                  <Spinner label="Loading currency conversion" />
+                </div>
               }
             >
               <SearchParamKey>
@@ -135,9 +136,9 @@ export function AppRouter() {
           element={
             <Suspense
               fallback={
-                <p className="text-xs text-xinkit-muted" role="status">
-                  Loading image metadata inspector…
-                </p>
+                <div className="flex items-center justify-center p-6">
+                  <Spinner label="Loading image metadata inspector" />
+                </div>
               }
             >
               <ImageMetadataPage />
@@ -150,9 +151,9 @@ export function AppRouter() {
           element={
             <Suspense
               fallback={
-                <p className="text-xs text-xinkit-muted" role="status">
-                  Loading exposure planner…
-                </p>
+                <div className="flex items-center justify-center p-6">
+                  <Spinner label="Loading exposure planner" />
+                </div>
               }
             >
               <ExposurePlannerPage />
