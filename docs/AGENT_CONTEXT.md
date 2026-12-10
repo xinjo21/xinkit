@@ -2,8 +2,8 @@
 
 ## Current phase
 
-Phase 4 — Image metadata inspection. Phases 1 and 2 have been visually accepted;
-Phase 3 currency conversion is implemented.
+Phase 4 — Image metadata inspection is implemented. Phases 1 and 2 have been
+visually accepted; Phase 3 currency conversion is implemented.
 
 ## Completed
 
@@ -15,10 +15,12 @@ Phase 3 currency conversion is implemented.
   compatibility boundaries.
 - Implemented unit, password, time, date, megapixel, color, contrast, and
   currency utilities with feature logic separated from React presentation.
+- Added local image metadata inspection using ExifTool WebAssembly; metadata is
+  displayed in the browser and is not persisted or transmitted.
 
 ## Pending
 
-- Photography metadata tools remain unimplemented.
+- Metadata exports remain a future feature.
 
 ## Modified areas
 
@@ -57,8 +59,8 @@ longer shows the "Local-first workspace" label.
 
 ## Known issues and blockers
 
-- Image format and shutter count capability is deliberately unverified.
-- Image-related behavior is not implemented.
+- ExifTool MakerNote decoding exposes shutter counts when supported for the
+  camera/file; universal shutter-count support is not provided.
 - Phase 2 feature behavior is not test-verified per the user's testing policy.
 
 ## Testing results

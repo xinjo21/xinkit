@@ -18,6 +18,14 @@ const CurrencyPage = lazy(() =>
   })),
 );
 
+const ImageMetadataPage = lazy(() =>
+  import("../../features/image-metadata/image-metadata-page").then(
+    (module) => ({
+      default: module.ImageMetadataPage,
+    }),
+  ),
+);
+
 function SearchParamKey({ children }: { children: ReactNode }) {
   const location = useLocation();
   return <Fragment key={location.key}>{children}</Fragment>;
@@ -80,7 +88,20 @@ export function AppRouter() {
         />
         <Route path="utils/colors" element={<ColorsPage />} />
         <Route path="utils/contrast" element={<ContrastCheckerPage />} />
-        <Route path="photo/exif" element={<UtilityPlaceholder />} />
+        <Route
+          path="photo/exif"
+          element={
+            <Suspense
+              fallback={
+                <p className="text-xs text-xinkit-muted" role="status">
+                  Loading image metadata inspector…
+                </p>
+              }
+            >
+              <ImageMetadataPage />
+            </Suspense>
+          }
+        />
         <Route path="photo/strip" element={<UtilityPlaceholder />} />
         <Route path="photo/megapixels" element={<MegapixelsPage />} />
         <Route path="settings" element={<UtilityPlaceholder />} />

@@ -40,11 +40,11 @@ the user changes that instruction.
       calculations.
 - [x] Add caching, stale/offline labeling, and failure handling.
 
-## [ ] Phase 4 — Image metadata inspector
+## [x] Phase 4 — Image metadata inspector
 
-- [ ] Inspect local image files and show supported standard metadata.
-- [ ] Research supported maker-note and shutter-count availability.
-- [ ] Add exports and a compatibility matrix.
+- [x] Inspect local image files and show supported standard metadata.
+- [x] Research supported maker-note and shutter-count availability.
+- [x] Add a compatibility matrix.
 
 ## [ ] Phase 5 — Metadata removal
 
@@ -68,6 +68,10 @@ the user changes that instruction.
 - [ ] Check browser and responsive behavior.
 - [ ] Verify the production build and prepare release documentation.
 - [ ] Complete release acceptance within the user's testing policy.
+
+## [ ] Future feature — Metadata exports
+
+- [ ] Add explicit user-triggered metadata export formats.
 
 ## Approved additional utility — Color generator
 

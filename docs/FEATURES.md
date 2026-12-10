@@ -6,7 +6,7 @@ This index groups implementation by the approved roadmap phases:
 - Phase 1: workspace shell and dashboard.
 - Phase 2: units, password, time, date, megapixel, and color tools.
 - Phase 3: reference-rate currency conversion using Frankfurter.
-- Phase 4: local image metadata and shutter-count inspection.
+- Phase 4: local image metadata inspection.
 - Phase 5: local metadata removal and output verification.
 - Phase 6: command palette, favorites, history, and settings.
 - Phase 7: installable offline application shell.
@@ -18,3 +18,5 @@ This index groups implementation by the approved roadmap phases:
 
 Potential developer, photography, videography, and general utility expansions
 remain future scope; these ideas are not implemented in Phase 0.
+
+Metadata export formats remain a future feature and are not part of Phase 4.

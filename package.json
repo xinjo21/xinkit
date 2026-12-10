@@ -14,6 +14,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@colorhythm/exiftool-wasm": "^1.0.12",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tanstack/react-query": "^5.108.7",
     "cmdk": "^1.1.1",

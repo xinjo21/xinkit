@@ -66,3 +66,14 @@
   Phase 5.
 - Define browser support targets and CSP deployment constraints before PWA and
   release hardening.
+
+## Phase 4
+
+- **Image metadata inspection:** Parse a user-selected local image in the
+  browser with ExifTool compiled to WebAssembly. Display parsed metadata in the
+  inspector without persisting it, logging it, or sending it over the network.
+- **Metadata exports:** Defer exports to a future feature; Phase 4 displays
+  metadata only.
+- **Maker notes and shutter counts:** Use ExifTool's manufacturer/model-aware
+  MakerNote decoding to expose shutter counts where available. Do not promise
+  universal camera/model support.
