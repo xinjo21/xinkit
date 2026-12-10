@@ -14,9 +14,11 @@ export function CommandMenu({ open, onClose }: CommandMenuProps) {
 
   return (
     <Command.Dialog
-      aria-label="Search XinKit"
-      className="fixed inset-0 z-50 grid place-items-start bg-black/35 p-4 pt-16 backdrop-blur-sm"
+      className="w-full"
+      label="Search utilities"
       onOpenChange={(isOpen) => !isOpen && onClose()}
+      overlayClassName="fixed inset-0 z-50 bg-black/35 backdrop-blur-sm"
+      contentClassName="fixed inset-0 z-50 grid place-items-start p-4 pt-16 outline-none"
       open={open}
       loop
     >

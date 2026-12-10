@@ -67,12 +67,19 @@ the user changes that instruction.
 - [x] Measure and improve startup loading with route-level splitting. The entry
       JavaScript is still above Vite's 500 kB warning threshold.
 
-## [ ] Phase 8 — Quality assurance and release
+## [x] Phase 8 — Quality assurance and release
 
-- [ ] Review accessibility, security, and dependencies.
-- [ ] Check browser and responsive behavior.
-- [ ] Verify the production build and prepare release documentation.
-- [ ] Complete release acceptance within the user's testing policy.
+- [x] Review accessible names, roles, keyboard interactions, theme contrast,
+      local-data/network boundaries, and dependencies.
+- [x] Fix the command dialog's missing accessible name and invisible content;
+      pin Workbox to patched `glob` 14.0.7.
+- [x] Inspect production rendering and exercise utility, command, theme, and
+      responsive behavior in Chromium, Firefox, and WebKit.
+- [x] Verify PWA manifest, service-worker activation, offline cached utility
+      navigation, and offline currency messaging across browser engines.
+- [x] Run applicable non-test checks and document release verification and
+      remaining manual assistive-technology/install-prompt limitations.
+- [x] Complete release acceptance within the user's no-tests policy.
 
 ## [ ] Future feature — Metadata exports
 

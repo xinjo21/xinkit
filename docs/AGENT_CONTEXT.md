@@ -2,8 +2,7 @@
 
 ## Current phase
 
-Phases 0–7 are implemented. Phases 1 and 2 have been visually accepted; Phases
-5–7 have not received a manual browser acceptance pass.
+Phases 0–8 are implemented. Phases 1 and 2 have been visually accepted.
 
 ## Completed
 
@@ -27,11 +26,15 @@ Phases 0–7 are implemented. Phases 1 and 2 have been visually accepted; Phases
   and lazy-loaded utility routes and command menu. The ExifTool WebAssembly
   binary is not precached.
 
-## Pending
+## Known verification limits
 
 - Metadata exports remain a future feature.
-- Phase 8 accessibility, security, browser, responsive, and release review
-  remains pending.
+- Phase 8 is complete. Remaining manual verification limits are recorded in
+  [RELEASE.md](RELEASE.md); no human screen-reader session or browser install /
+  update prompt interaction was performed.
+- `npm audit` and `npm audit --omit=dev` report zero vulnerabilities. Workbox's
+  `glob` dependency is pinned to patched version 14.0.7 through a scoped npm
+  override.
 
 ## Modified areas
 
@@ -84,8 +87,8 @@ Tests are intentionally not authored or run per user instruction.
 
 ## Recommended next steps
 
-Continue with Phase 8 — quality assurance and release. Do not author or run
-tests.
+Phase 8 is complete. See `docs/RELEASE.md` for verification limits. Do not
+author or run tests.
 
 ## Rejected approaches
 
