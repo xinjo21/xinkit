@@ -11,6 +11,7 @@ import {
   resolveCommandInput,
   type CommandResolution,
 } from "../../features/commands/command-parser";
+import { getCommandSuggestions } from "../../features/commands/command-suggestions";
 import type { CommandPreview } from "../../features/commands/command-preview";
 import { handoffCommandPassword } from "../../features/password/command-password";
 
@@ -30,13 +31,21 @@ export function UtilityNavigator() {
     inputState.type === "resolved" ? inputState.resolution : null;
   const matches = inputState.type === "suggestions" ? inputState.matches : [];
   const activeUtility = matches[activeIndex];
+  const argumentSuggestions = useMemo(
+    () => getCommandSuggestions(query),
+    [query],
+  );
+  const [suggestionIndex, setSuggestionIndex] = useState(0);
+  const activeSuggestion = argumentSuggestions[suggestionIndex];
 
   useEffect(() => {
     inputRef.current?.focus();
   }, []);
 
   useEffect(() => {
-    if (!resolution) return;
+    if (!resolution || (!resolution.error && resolution.operation === null)) {
+      return;
+    }
     let active = true;
     void import("../../features/commands/command-preview")
       .then(({ getCommandPreview }) => getCommandPreview(resolution))
@@ -71,6 +80,31 @@ export function UtilityNavigator() {
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (argumentSuggestions.length > 0 && event.key === "Tab") {
+      event.preventDefault();
+      if (!activeSuggestion) return;
+      const currentToken = query.split(/\s+/).at(-1) ?? "";
+      const updatedQuery = `${query.slice(0, -currentToken.length)}${activeSuggestion}`;
+      setQuery(updatedQuery);
+      setSuggestionIndex(0);
+      return;
+    }
+
+    if (argumentSuggestions.length > 0 && event.key === "ArrowDown") {
+      event.preventDefault();
+      setSuggestionIndex((index) => (index + 1) % argumentSuggestions.length);
+      return;
+    }
+
+    if (argumentSuggestions.length > 0 && event.key === "ArrowUp") {
+      event.preventDefault();
+      setSuggestionIndex(
+        (index) =>
+          (index - 1 + argumentSuggestions.length) % argumentSuggestions.length,
+      );
+      return;
+    }
+
     if (event.key === "ArrowDown" && matches.length > 0) {
       event.preventDefault();
       setActiveIndex((index) => (index + 1) % matches.length);
@@ -92,6 +126,11 @@ export function UtilityNavigator() {
   }
 
   const preview = previewState?.input === query ? previewState.preview : null;
+  const currentToken = query.split(/\s+/).at(-1) ?? "";
+  const inlineCompletion =
+    activeSuggestion && activeSuggestion.length > currentToken.length
+      ? activeSuggestion.slice(currentToken.length)
+      : "";
 
   return (
     <div className="relative border-t border-xinkit-border/80 bg-xinkit-surface/70 backdrop-blur-xl">
@@ -106,28 +145,46 @@ export function UtilityNavigator() {
           xin@xinkit:~$
         </span>
         <span className="sr-only">Run a command</span>
-        <input
-          aria-activedescendant={
-            query && activeUtility ? `command-option-${activeIndex}` : undefined
-          }
-          aria-autocomplete="list"
-          aria-controls="command-suggestions"
-          aria-expanded={Boolean(query)}
-          autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-xs text-xinkit-text caret-terminal-blue outline-none placeholder:text-xinkit-muted"
-          id="utility-navigator"
-          ref={inputRef}
-          onChange={(event) => {
-            setQuery(event.currentTarget.value);
-            setActiveIndex(0);
-          }}
-          onKeyDown={handleKeyDown}
-          placeholder="run a command"
-          role="combobox"
-          value={query}
-        />
+        <span className="relative min-w-0 flex-1 overflow-hidden">
+          {inlineCompletion && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre font-mono text-xs leading-normal tracking-normal text-xinkit-muted"
+            >
+              <span className="text-transparent">{query}</span>
+              {inlineCompletion}
+            </span>
+          )}
+          <input
+            aria-activedescendant={
+              argumentSuggestions.length > 0
+                ? `argument-suggestion-${suggestionIndex}`
+                : resolution
+                  ? "command-option-active"
+                  : query && activeUtility
+                    ? `command-option-${activeIndex}`
+                    : undefined
+            }
+            aria-autocomplete="list"
+            aria-controls="command-suggestions"
+            aria-expanded={Boolean(query)}
+            autoComplete="off"
+            className="relative w-full bg-transparent font-mono text-xs leading-normal tracking-normal text-xinkit-text caret-terminal-blue outline-none placeholder:text-xinkit-muted"
+            id="utility-navigator"
+            ref={inputRef}
+            onChange={(event) => {
+              setQuery(event.currentTarget.value);
+              setActiveIndex(0);
+              setSuggestionIndex(0);
+            }}
+            onKeyDown={handleKeyDown}
+            placeholder="run a command"
+            role="combobox"
+            value={query}
+          />
+        </span>
         <kbd className="hidden text-xs text-xinkit-muted sm:inline">
-          ↑↓ select · ↵ open
+          ↑↓ select · Tab complete · ↵ open
         </kbd>
         <kbd className="hidden text-xs text-xinkit-muted lg:inline">
           curr · unit · time · date · pass · …
@@ -147,9 +204,18 @@ export function UtilityNavigator() {
                 id="command-option-active"
                 role="option"
               >
-                <span>{resolution.utility.name}</span>
-                <kbd>{resolution.utility.command}</kbd>
+                <span>
+                  {resolution.utility.name}
+                  <span className="text-xinkit-muted"> · open</span>
+                </span>
               </li>
+              {resolution.operation === null &&
+                resolution.utility.commandExample && (
+                  <li className="flex items-center justify-between gap-3 px-3 py-2 text-xs text-xinkit-muted">
+                    <span>Try</span>
+                    <kbd>{resolution.utility.commandExample.input}</kbd>
+                  </li>
+                )}
               {preview && (
                 <li
                   aria-live="polite"
@@ -164,8 +230,29 @@ export function UtilityNavigator() {
                 </li>
               )}
             </>
+          ) : argumentSuggestions.length > 0 ? (
+            <>
+              {argumentSuggestions.map((suggestion, index) => (
+                <li
+                  aria-selected={index === suggestionIndex}
+                  className={`flex items-center justify-between gap-3 px-3 py-2 text-xs ${
+                    index === suggestionIndex
+                      ? "bg-xinkit-raised text-terminal-blue"
+                      : "text-xinkit-muted"
+                  }`}
+                  id={`argument-suggestion-${index}`}
+                  key={suggestion}
+                  role="option"
+                >
+                  <span>{suggestion}</span>
+                  {index === suggestionIndex && (
+                    <kbd className="text-xinkit-muted">Tab to insert</kbd>
+                  )}
+                </li>
+              ))}
+            </>
           ) : matches.length > 0 ? (
-            matches.map(({ name, path, command }, index) => (
+            matches.map(({ name, path, commandExample }, index) => (
               <li
                 aria-selected={index === activeIndex}
                 className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-xs ${
@@ -178,8 +265,17 @@ export function UtilityNavigator() {
                 onClick={() => openUtility(path)}
                 role="option"
               >
-                <span>{name}</span>
-                <kbd>{command}</kbd>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span>
+                    {name}
+                    <span className="text-xinkit-muted"> · open</span>
+                  </span>
+                  {commandExample && (
+                    <span className="break-all text-xinkit-muted">
+                      {commandExample.input}
+                    </span>
+                  )}
+                </span>
               </li>
             ))
           ) : inputState.type === "unknown" ? (

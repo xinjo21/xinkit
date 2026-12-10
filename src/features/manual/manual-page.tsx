@@ -2,42 +2,6 @@ import { PageHeading } from "../../components/ui/page-heading";
 import { Panel } from "../../components/ui/panel";
 import { utilities } from "../../config/utilities";
 
-const commandExamples: Record<string, { input: string; description: string }> =
-  {
-    dash: { input: "dash", description: "Open the dashboard." },
-    fav: { input: "fav", description: "Open your favorites." },
-    man: { input: "man", description: "Open this manual." },
-    curr: {
-      input: "curr 200 usd to php",
-      description:
-        "Preview one conversion; the Currency page supports four targets.",
-    },
-    unit: {
-      input: "unit m to ft",
-      description: "Convert meters to feet; the amount defaults to 1.",
-    },
-    time: {
-      input: "time 1pm ph to cet",
-      description:
-        "Convert Manila time to Paris time. IANA zone names also work.",
-    },
-    date: {
-      input: "date 09212000 to now",
-      description: "Count the days from September 21, 2000 to today.",
-    },
-    pass: {
-      input: "pass lc uc no sy 20",
-      description:
-        "Generate 20 characters using lowercase, uppercase, numbers, and symbols.",
-    },
-    colg: { input: "colg", description: "Open the color palette generator." },
-    cont: { input: "cont", description: "Open the contrast checker." },
-    meta: { input: "meta", description: "Open the image metadata inspector." },
-    strip: { input: "strip", description: "Open the metadata removal tool." },
-    mpcalc: { input: "mpcalc", description: "Open the megapixel calculator." },
-    sett: { input: "sett", description: "Open settings." },
-  };
-
 export function ManualPage() {
   return (
     <div className="space-y-4">
@@ -84,8 +48,8 @@ export function ManualPage() {
           </h2>
           <Panel className="space-y-2 p-3">
             <ul className="grid gap-x-4 divide-y divide-xinkit-border sm:grid-cols-2 sm:divide-y-0">
-              {utilities.map(({ command, name, path }) => {
-                const example = commandExamples[command] ?? {
+              {utilities.map(({ command, name, path, commandExample }) => {
+                const example = commandExample ?? {
                   input: command,
                   description: `Open ${name}.`,
                 };
