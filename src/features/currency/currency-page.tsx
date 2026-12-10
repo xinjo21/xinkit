@@ -230,8 +230,8 @@ export function CurrencyPage() {
             Enter a non-negative decimal amount.
           </p>
         )}
-        <div className="grid grid-cols-5 items-end gap-2">
-          <div className="col-span-2">
+        <div className="flex items-end gap-3 sm:gap-4">
+          <div className="min-w-0 flex-1">
             <Field label="From">
               <SelectInput
                 disabled={currencies.length === 0}
@@ -248,7 +248,7 @@ export function CurrencyPage() {
           </div>
           <Button
             aria-label="Swap currencies"
-            className="col-span-1 min-h-10 w-fit justify-self-center self-end"
+            className="size-10 shrink-0 self-end p-0"
             disabled={targets.length === 0}
             onClick={() => {
               const [firstTarget, ...otherTargets] = targets;
@@ -262,10 +262,7 @@ export function CurrencyPage() {
           >
             <ArrowLeftRight aria-hidden="true" className="size-4" />
           </Button>
-          <section
-            aria-label="Target currencies"
-            className="col-span-2 min-w-0"
-          >
+          <section aria-label="Target currencies" className="min-w-0 flex-1">
             <div className="space-y-2">
               <span
                 className="text-xs text-xinkit-muted"
