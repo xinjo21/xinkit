@@ -36,6 +36,12 @@ const ImageMetadataPage = lazy(() =>
   ),
 );
 
+const ImageStripPage = lazy(() =>
+  import("../../features/image-strip/image-strip-page").then((module) => ({
+    default: module.ImageStripPage,
+  })),
+);
+
 function SearchParamKey({ children }: { children: ReactNode }) {
   const location = useLocation();
   return <Fragment key={location.key}>{children}</Fragment>;
@@ -160,7 +166,20 @@ export function AppRouter() {
             </Suspense>
           }
         />
-        <Route path="photo/strip" element={<UtilityPlaceholder />} />
+        <Route
+          path="photo/strip"
+          element={
+            <Suspense
+              fallback={
+                <div className="flex items-center justify-center p-6">
+                  <Spinner label="Loading metadata removal" />
+                </div>
+              }
+            >
+              <ImageStripPage />
+            </Suspense>
+          }
+        />
         <Route path="photo/megapixels" element={<MegapixelsPage />} />
         <Route path="settings" element={<UtilityPlaceholder />} />
         <Route path="*" element={<UtilityPlaceholder />} />
