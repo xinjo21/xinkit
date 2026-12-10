@@ -7,6 +7,7 @@ import {
   Clapperboard,
   FileImage,
   Gauge,
+  History,
   Aperture,
   KeyRound,
   LayoutDashboard,
@@ -57,6 +58,18 @@ export const utilities: Utility[] = [
     commandExample: {
       input: "fav",
       description: "Open your favorites.",
+    },
+  },
+  {
+    name: "History",
+    description: "Recently used tools",
+    path: "/history",
+    group: "Settings",
+    icon: History,
+    command: "hist",
+    commandExample: {
+      input: "hist",
+      description: "Open your utility history.",
     },
   },
   {
