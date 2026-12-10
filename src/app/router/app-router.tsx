@@ -12,6 +12,14 @@ import { ManualPage } from "../../features/manual/manual-page";
 import { TimePage } from "../../features/time/time-page";
 import { UnitsPage } from "../../features/units/units-page";
 
+const ExposurePlannerPage = lazy(() =>
+  import("../../features/video-exposure/exposure-planner-page").then(
+    (module) => ({
+      default: module.ExposurePlannerPage,
+    }),
+  ),
+);
+
 const CurrencyPage = lazy(() =>
   import("../../features/currency/currency-page").then((module) => ({
     default: module.CurrencyPage,
@@ -99,6 +107,21 @@ export function AppRouter() {
               }
             >
               <ImageMetadataPage />
+            </Suspense>
+          }
+        />
+        <Route path="video/metadata" element={<UtilityPlaceholder />} />
+        <Route
+          path="video/exposure"
+          element={
+            <Suspense
+              fallback={
+                <p className="text-xs text-xinkit-muted" role="status">
+                  Loading exposure planner…
+                </p>
+              }
+            >
+              <ExposurePlannerPage />
             </Suspense>
           }
         />

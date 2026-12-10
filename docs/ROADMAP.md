@@ -73,6 +73,17 @@ the user changes that instruction.
 
 - [ ] Add explicit user-triggered metadata export formats.
 
+## [ ] Additional feature — Video metadata inspection (WIP)
+
+- [ ] Verify local parsing across common video containers and representative
+      camera files; document format and metadata-tag compatibility.
+- [ ] Validate duration, dimensions, frame rate, codec, camera, lens, and
+      exposure metadata mappings against real files.
+- [ ] Resolve the ExifTool WebAssembly browser-build warning and assess
+      performance with large local video files.
+- [ ] Verify unsupported-file and missing-metadata behavior in supported
+      browsers while preserving local-only processing.
+
 ## Approved additional utility — Color generator
 
 - [x] Add HEX color input and analogous,

@@ -15,6 +15,9 @@ This index groups implementation by the approved roadmap phases:
 - Color generator: HEX input and analogous, complementary, golden-angle, and
   shade palettes.
 - Contrast checker: WCAG text and background contrast evaluation.
+- Video metadata inspection: first-pass local inspector is in progress; format
+  compatibility, metadata mappings, browser behavior, and large-file handling
+  remain to be verified as an additional feature.
 
 Potential developer, photography, videography, and general utility expansions
 remain future scope; these ideas are not implemented in Phase 0.
