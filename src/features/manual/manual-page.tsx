@@ -87,6 +87,11 @@ export function ManualPage() {
               light and dark themes; your choice is saved locally.
             </p>
             <p className="text-xs leading-relaxed text-xinkit-muted">
+              Star a tool to add it to Favorites. Utility visits appear in
+              History without saving search terms or tool inputs. Favorites,
+              history, and workspace preferences stay in this browser.
+            </p>
+            <p className="text-xs leading-relaxed text-xinkit-muted">
               The bottom status row shows network availability, your local date
               and time, and that XinKit is in local mode.
             </p>
