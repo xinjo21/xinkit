@@ -1,6 +1,7 @@
-import { Fragment, lazy, Suspense, type ReactNode } from "react";
+import { Fragment, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { AppShell } from "../../components/layout/app-shell";
+import { utilities } from "../../config/utilities";
 import { DatePage } from "../../features/date/date-page";
 import { DashboardPage } from "../../features/dashboard/dashboard-page";
 import { ColorsPage } from "../../features/colors/colors-page";
@@ -39,10 +40,43 @@ function SearchParamKey({ children }: { children: ReactNode }) {
   return <Fragment key={location.key}>{children}</Fragment>;
 }
 
+function RouteMetadata() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const utility = utilities.find(({ path }) => path === pathname);
+    const title =
+      pathname === "/"
+        ? "XinKit — Free Online Utility Toolkit"
+        : utility
+          ? `${utility.name} | XinKit`
+          : "Page not found | XinKit";
+    const description =
+      pathname === "/"
+        ? "A free, privacy-first online toolkit for currency and unit conversion, time and date calculations, passwords, colors, and image metadata."
+        : (utility?.description ??
+          "Explore free, privacy-first online tools with XinKit.");
+
+    document.title = title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+  }, [pathname]);
+
+  return null;
+}
+
 export function AppRouter() {
   return (
     <Routes>
-      <Route element={<AppShell />}>
+      <Route
+        element={
+          <>
+            <RouteMetadata />
+            <AppShell />
+          </>
+        }
+      >
         <Route index element={<DashboardPage />} />
         <Route path="favorites" element={<UtilityPlaceholder />} />
         <Route path="manual" element={<ManualPage />} />
