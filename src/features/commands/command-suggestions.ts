@@ -63,7 +63,7 @@ export function getCommandSuggestions(input: string) {
       options = ["to"];
     }
   } else if (command === "pass") {
-    options = [...passwordFlags, "8", "12", "16", "20", "24", "32"];
+    options = [...passwordFlags, "8", "12", "16", "20", "24", "32", "from"];
   }
 
   return [...new Set(options)]

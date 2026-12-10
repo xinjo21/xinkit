@@ -116,9 +116,9 @@ export const utilities: Utility[] = [
     icon: KeyRound,
     command: "pass",
     commandExample: {
-      input: "pass lc uc no sy 20",
+      input: "pass 20 lc uc no sy from sunset",
       description:
-        "Generate 20 characters using lowercase, uppercase, numbers, and symbols.",
+        "Generate a password with selected character types and an optional seed.",
     },
   },
   {

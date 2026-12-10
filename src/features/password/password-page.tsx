@@ -67,7 +67,12 @@ export function PasswordPage() {
       setPassword(
         mode === "random"
           ? generatePassword(Number(length), options)
-          : generateSeededPassword(seed, Number(suffixLength), transforms),
+          : generateSeededPassword(
+              seed,
+              Number(suffixLength),
+              transforms,
+              options,
+            ),
       );
       setMessage("");
     } catch (error) {
@@ -130,27 +135,6 @@ export function PasswordPage() {
                 value={length}
               />
             </Field>
-            <fieldset className="space-y-3">
-              <legend className="text-xs text-xinkit-muted">Include</legend>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {optionLabels.map(({ key, label }) => (
-                  <label
-                    className="flex items-center gap-3 text-xs text-xinkit-text"
-                    key={key}
-                  >
-                    <input
-                      checked={options[key]}
-                      className="accent-terminal-blue"
-                      onChange={(event) =>
-                        setOptions({ ...options, [key]: event.target.checked })
-                      }
-                      type="checkbox"
-                    />
-                    {label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
           </div>
         ) : (
           <div className="space-y-5">
@@ -163,7 +147,7 @@ export function PasswordPage() {
                   value={seed}
                 />
               </Field>
-              <Field label="Random suffix length (8–128)">
+              <Field label="Random characters (8–128)">
                 <TextInput
                   max={128}
                   min={8}
@@ -201,11 +185,34 @@ export function PasswordPage() {
               </div>
             </fieldset>
             <p className="text-xs leading-relaxed text-xinkit-muted">
-              The seed is only a memory cue. Guessing resistance comes from the
-              random suffix, which is regenerated each time.
+              The seed is inserted at a random position. Selected character
+              types apply to the random characters, not the seed.
             </p>
           </div>
         )}
+        <fieldset className="space-y-3">
+          <legend className="text-xs text-xinkit-muted">
+            Include in random characters
+          </legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {optionLabels.map(({ key, label }) => (
+              <label
+                className="flex items-center gap-3 text-xs text-xinkit-text"
+                key={key}
+              >
+                <input
+                  checked={options[key]}
+                  className="accent-terminal-blue"
+                  onChange={(event) =>
+                    setOptions({ ...options, [key]: event.target.checked })
+                  }
+                  type="checkbox"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <div className="flex flex-wrap gap-2">
           <Button onClick={createPassword} type="button" variant="primary">
             <RefreshCw aria-hidden="true" className="size-4" />

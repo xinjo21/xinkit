@@ -7,7 +7,10 @@ import {
   getCachedRate,
   isCacheFresh,
 } from "../currency/currency-rates";
-import { generatePassword } from "../password/password-generator";
+import {
+  generatePassword,
+  generateSeededPassword,
+} from "../password/password-generator";
 import { convertZonedTime } from "../time/time-conversion";
 import { convertUnit } from "../units/unit-conversion";
 import type { CommandResolution } from "./command-parser";
@@ -119,10 +122,14 @@ export async function getCommandPreview(
   }
 
   try {
-    const generatedPassword = generatePassword(
-      operation.length,
-      operation.options,
-    );
+    const generatedPassword = operation.seed
+      ? generateSeededPassword(
+          operation.seed,
+          operation.length,
+          [],
+          operation.options,
+        )
+      : generatePassword(operation.length, operation.options);
     return {
       text: generatedPassword,
       error: null,

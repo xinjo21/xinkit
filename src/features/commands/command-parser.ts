@@ -18,6 +18,7 @@ export type CommandOperation =
       type: "password";
       length: number;
       options: PasswordOptions;
+      seed?: string;
     };
 
 export type CommandResolution = {
@@ -208,20 +209,35 @@ function parseArguments(utility: Utility, args: string[]): CommandResolution {
       symbols: false,
     };
     let length: number | null = null;
-    for (const token of args) {
-      const key: Record<string, keyof PasswordOptions> = {
-        lc: "lowercase",
-        uc: "uppercase",
-        no: "numbers",
-        sy: "symbols",
-      };
-      const option = key[token.toLowerCase()];
+    const seedSeparator = args.findIndex(
+      (token) => token.toLowerCase() === "from",
+    );
+    const optionTokens =
+      seedSeparator === -1 ? args : args.slice(0, seedSeparator);
+    const seed =
+      seedSeparator === -1
+        ? undefined
+        : args
+            .slice(seedSeparator + 1)
+            .join(" ")
+            .trim();
+    if (seedSeparator !== -1 && !seed) {
+      return fail("Add a seed phrase after from.");
+    }
+    const optionKeys: Record<string, keyof PasswordOptions> = {
+      lc: "lowercase",
+      uc: "uppercase",
+      no: "numbers",
+      sy: "symbols",
+    };
+    for (const token of optionTokens) {
+      const option = optionKeys[token.toLowerCase()];
       if (option) {
         options[option] = true;
       } else if (/^\d+$/.test(token) && length === null) {
         length = Number(token);
       } else {
-        return fail("Usage: pass lc uc no sy 20");
+        return fail("Usage: pass 20 lc uc no sy [from seed phrase]");
       }
     }
     if (length === null || length < 8 || length > 128) {
@@ -237,7 +253,12 @@ function parseArguments(utility: Utility, args: string[]): CommandResolution {
     return {
       utility,
       search: makeSearch(parameters),
-      operation: { type: "password", length, options },
+      operation: {
+        type: "password",
+        length,
+        options,
+        ...(seed ? { seed } : {}),
+      },
       error: null,
     };
   }

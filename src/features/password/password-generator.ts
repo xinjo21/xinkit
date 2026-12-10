@@ -67,6 +67,7 @@ export function generateSeededPassword(
   seed: string,
   suffixLength: number,
   transforms: SeedTransform[],
+  options: PasswordOptions,
 ) {
   const normalizedSeed = toCamelCase(seed);
   if (!normalizedSeed) throw new Error("Enter a seed word or phrase.");
@@ -82,14 +83,9 @@ export function generateSeededPassword(
         : transform === "leet"
           ? applyLeetspeak(normalizedSeed)
           : normalizedSeed;
-  const suffix = generatePassword(suffixLength, {
-    lowercase: true,
-    uppercase: true,
-    numbers: true,
-    symbols: true,
-  });
-
-  return `${transformedSeed}-${suffix}`;
+  const characters = Array.from(generatePassword(suffixLength, options));
+  characters.splice(randomIndex(characters.length + 1), 0, transformedSeed);
+  return characters.join("");
 }
 
 export function generatePassword(length: number, options: PasswordOptions) {
