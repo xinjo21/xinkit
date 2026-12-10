@@ -55,6 +55,8 @@ the user changes that instruction.
 
 - [x] Implement favorites, recents, history, and settings behavior.
 - [x] Add deterministic quick commands and complete keyboard workflows.
+- Favorites and history are currently archived from the UI; their code and
+  existing local records are preserved.
 
 ## [ ] Phase 7 — PWA and optimization
 

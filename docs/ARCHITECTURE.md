@@ -66,7 +66,8 @@ The shell, dashboard, utility catalog, navigation, command dialog, status bar,
 shared primitives, and feature pages are separated into focused files. Unit,
 password, time, date, and megapixel calculations run locally in the browser.
 Currency reference rates come from Frankfurter through the currency feature's
-provider boundary and are cached locally for offline use. Image metadata
-inspection and removal run locally in the browser. Favorites, workspace
-preferences, and route-only utility history use IndexedDB; history does not
-retain query strings or tool inputs.
+provider boundary and are cached locally. Image metadata
+inspection and removal run locally in the browser. Workspace preferences use
+IndexedDB. Archived favorites and utility-history implementations remain in the
+repository; existing local records are preserved, and utility visits are no
+longer recorded.

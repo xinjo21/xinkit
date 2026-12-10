@@ -7,7 +7,6 @@ import {
   Clapperboard,
   FileImage,
   Gauge,
-  History,
   Aperture,
   KeyRound,
   LayoutDashboard,
@@ -15,7 +14,6 @@ import {
   Ruler,
   Settings,
   Shield,
-  Star,
   type LucideIcon,
 } from "lucide-react";
 
@@ -46,30 +44,6 @@ export const utilities: Utility[] = [
     commandExample: {
       input: "dash",
       description: "Open the dashboard.",
-    },
-  },
-  {
-    name: "Favorites",
-    description: "Pinned tools",
-    path: "/favorites",
-    group: "Workspace",
-    icon: Star,
-    command: "fav",
-    commandExample: {
-      input: "fav",
-      description: "Open your favorites.",
-    },
-  },
-  {
-    name: "History",
-    description: "Recently used tools",
-    path: "/history",
-    group: "Settings",
-    icon: History,
-    command: "hist",
-    commandExample: {
-      input: "hist",
-      description: "Open your utility history.",
     },
   },
   {
@@ -208,15 +182,16 @@ export const utilities: Utility[] = [
     },
   },
   {
-    name: "Exposure planner",
-    description: "Compare video exposure settings and ND filters",
+    name: "Exposure calculator",
+    description:
+      "Calculate exposure equivalents, ND settings, and video shutter speeds",
     path: "/video/exposure",
     group: "Media",
     icon: Aperture,
     command: "exp",
     commandExample: {
       input: "exp",
-      description: "Estimate exposure equivalence and ND filter strength.",
+      description: "Calculate equivalent exposure settings.",
     },
   },
   {

@@ -2,7 +2,6 @@ import { useWorkspace } from "../../app/workspace-context";
 import { Button } from "../../components/ui/button";
 import { PageHeading } from "../../components/ui/page-heading";
 import { Panel } from "../../components/ui/panel";
-import { clearFavorites, clearHistory } from "../../database/workspace-data";
 
 export function SettingsPage() {
   const { theme, setTheme, sidebarCollapsed, setSidebarCollapsed } =
@@ -11,7 +10,7 @@ export function SettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeading
-        description="Manage your local workspace preferences and saved activity."
+        description="Manage your local workspace preferences."
         path="settings"
         title="Settings"
       />
@@ -54,29 +53,10 @@ export function SettingsPage() {
             {sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           </Button>
         </section>
-        <section className="flex flex-wrap items-center justify-between gap-4 p-4">
-          <div>
-            <h2 className="text-xs font-medium text-xinkit-text">
-              Clear saved activity
-            </h2>
-            <p className="mt-1 text-xs text-xinkit-muted">
-              Remove favorites and utility visit history from this browser.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Button onClick={() => void clearHistory()} type="button">
-              Clear history
-            </Button>
-            <Button onClick={() => void clearFavorites()} type="button">
-              Clear favorites
-            </Button>
-          </div>
-        </section>
       </Panel>
       <p className="text-xs text-xinkit-muted">
-        Workspace preferences, favorites, and utility visit history are stored
-        locally in this browser. Search terms, tool inputs, generated passwords,
-        and image metadata are not saved.
+        Workspace preferences are stored locally in this browser. Search terms,
+        tool inputs, generated passwords, and image metadata are not saved.
       </p>
       <p className="text-xs text-xinkit-muted">
         Portfolio:{" "}

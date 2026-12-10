@@ -20,8 +20,9 @@ Phases 0–6 are implemented. Phases 1 and 2 have been visually accepted; Phases
 - Added batched local image metadata removal with ExifTool-first processing,
   verified outputs, a labeled browser re-encode fallback, and downloads.
 - Added IndexedDB-backed favorites, recent utilities, bounded route-only
-  history, workspace settings, and command-palette shortcuts. History stores
-  utility paths and timestamps only, not queries or tool inputs.
+  history, workspace settings, and command-palette shortcuts. Favorites and
+  utility history are archived from the UI; their implementation and existing
+  local records are retained. The app no longer records utility visits.
 
 ## Pending
 

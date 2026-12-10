@@ -1,7 +1,7 @@
 # XinKit
 
 XinKit is a local-first utility workspace for everyday tasks, development, and
-photography. Its design priorities are privacy, fast offline-capable utilities,
+photography. Its design priorities are privacy, fast browser-based utilities,
 keyboard access, and a compact terminal-inspired interface.
 
 ## Development

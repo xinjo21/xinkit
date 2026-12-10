@@ -191,7 +191,7 @@ export function CurrencyPage() {
       error:
         state?.error ??
         (!online && target !== base && !cached
-          ? "No saved rate is available while offline. Reconnect to fetch a reference rate."
+          ? "No saved rate is cached. Reconnect to fetch a reference rate."
           : null),
       refreshing:
         online &&
@@ -212,7 +212,7 @@ export function CurrencyPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
       <PageHeading
-        description="Convert currencies using reference rates. Rates update when online and saved rates remain available offline."
+        description="Convert currencies using reference rates. Rates are retrieved online and cached locally."
         path="convert/currency"
         title="Currency conversion"
       />
@@ -393,7 +393,7 @@ export function CurrencyPage() {
                           ? rate.cached
                             ? `Showing saved rate. ${rate.error}`
                             : rate.error
-                          : "Using saved rate while offline."}
+                          : "Using a cached rate; it may be outdated."}
                       </span>
                       {online && rate.error && (
                         <Button
@@ -445,8 +445,7 @@ export function CurrencyPage() {
         {currenciesLoading && online && <Spinner label="Loading currencies" />}
         {!online && currencies.length === 0 && (
           <p aria-live="polite" className="text-xs text-xinkit-warning">
-            No saved currency list is available while offline. Reconnect to load
-            currencies.
+            No currency list is cached. Reconnect to load currencies.
           </p>
         )}
         {currenciesError && (
@@ -474,7 +473,7 @@ export function CurrencyPage() {
         </p>
         {!currenciesCacheAvailable && currencies.length > 0 && (
           <p className="text-xs text-xinkit-warning">
-            Currency list loaded, but could not be saved for offline use.
+            Currency list loaded, but could not be cached locally.
           </p>
         )}
       </Panel>

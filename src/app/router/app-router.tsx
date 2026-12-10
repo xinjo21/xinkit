@@ -13,8 +13,6 @@ import { ManualPage } from "../../features/manual/manual-page";
 import { TimePage } from "../../features/time/time-page";
 import { UnitsPage } from "../../features/units/units-page";
 import { Spinner } from "../../components/ui/spinner";
-import { FavoritesPage } from "../../features/workspace/favorites-page";
-import { HistoryPage } from "../../features/workspace/history-page";
 import { SettingsPage } from "../../features/workspace/settings-page";
 
 const ExposurePlannerPage = lazy(() =>
@@ -88,8 +86,6 @@ export function AppRouter() {
         }
       >
         <Route index element={<DashboardPage />} />
-        <Route path="favorites" element={<FavoritesPage />} />
-        <Route path="history" element={<HistoryPage />} />
         <Route path="manual" element={<ManualPage />} />
         <Route
           path="convert/currency"

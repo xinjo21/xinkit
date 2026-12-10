@@ -8,7 +8,8 @@ This index groups implementation by the approved roadmap phases:
 - Phase 3: reference-rate currency conversion using Frankfurter.
 - Phase 4: local image metadata inspection.
 - Phase 5: local metadata removal and output verification.
-- Phase 6: command palette, favorites, history, and settings.
+- Phase 6: command palette and settings. Favorites and history are archived
+  from the UI; their implementation remains in the repository.
 - Phase 7: installable offline application shell.
 - Phase 8: release quality and documentation.
 - UI foundation: in-app Manual page documenting commands and workspace controls.

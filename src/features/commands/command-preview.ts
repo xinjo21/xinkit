@@ -62,7 +62,7 @@ export async function getCommandPreview(
           stale = Boolean(cached);
         }
       } else {
-        error = "Offline; showing a saved rate.";
+        error = "Using a saved rate; it may be outdated.";
         stale = Boolean(cached);
       }
     }

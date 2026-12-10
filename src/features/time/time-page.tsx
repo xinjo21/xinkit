@@ -53,7 +53,7 @@ export function TimePage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6">
       <PageHeading
-        description="Convert between time zones and Unix timestamps, entirely offline."
+        description="Convert between time zones and Unix timestamps in your browser."
         path="convert/time"
         title="Time conversion"
       />

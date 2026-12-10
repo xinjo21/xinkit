@@ -1,12 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet } from "react-router";
 import { WorkspaceContext } from "../../app/workspace-context";
 import { database } from "../../database/database";
-import {
-  recordUtilityVisit,
-  savePreference,
-} from "../../database/workspace-data";
-import { utilities } from "../../config/utilities";
+import { savePreference } from "../../database/workspace-data";
 import { AppHeader } from "./app-header";
 import { CommandMenu } from "./command-menu";
 import { Sidebar } from "./sidebar";
@@ -29,8 +25,6 @@ export function AppShell() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const closeCommandMenu = useCallback(() => setCommandMenuOpen(false), []);
-  const { pathname } = useLocation();
-
   useEffect(() => {
     let active = true;
     void database.preferences.toArray().then((preferences) => {
@@ -61,17 +55,6 @@ export function AppShell() {
       void savePreference("sidebarCollapsed", sidebarCollapsed);
     }
   }, [settingsLoaded, sidebarCollapsed]);
-
-  useEffect(() => {
-    const utility = utilities.find(({ path }) => path === pathname);
-    if (
-      utility &&
-      utility.group !== "Workspace" &&
-      utility.group !== "Settings"
-    ) {
-      void recordUtilityVisit(pathname);
-    }
-  }, [pathname]);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {

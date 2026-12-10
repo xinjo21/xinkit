@@ -87,11 +87,6 @@ export function ManualPage() {
               light and dark themes; your choice is saved locally.
             </p>
             <p className="text-xs leading-relaxed text-xinkit-muted">
-              Star a tool to add it to Favorites. Utility visits appear in
-              History without saving search terms or tool inputs. Favorites,
-              history, and workspace preferences stay in this browser.
-            </p>
-            <p className="text-xs leading-relaxed text-xinkit-muted">
               The bottom status row shows network availability, your local date
               and time, and that XinKit is in local mode.
             </p>
@@ -101,8 +96,8 @@ export function ManualPage() {
         <p className="text-xs text-xinkit-muted">
           Unit, time, date, password, color palette, contrast, and megapixel
           tools calculate in your browser. Currency conversion retrieves
-          reference rates online and saves them locally for offline use.
-          Generated passwords are not saved.
+          reference rates online and caches them locally. Generated passwords
+          are not saved.
         </p>
       </div>
     </div>

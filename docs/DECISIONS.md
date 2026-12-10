@@ -31,8 +31,8 @@
   approximately 137.5°. The user approved both tools, with contrast available
   from its own navigation destination.
 - **Currency rates:** Use Frankfurter's v2 reference-rate API behind a
-  feature-local provider boundary. Cache rates locally for offline fallback;
-  display the provider's observation date and distinguish stale cached data.
+  feature-local provider boundary. Cache rates locally and distinguish stale
+  cached data from newly retrieved rates.
 - **Formatting and linting:** Keep Prettier options explicit in
   `.prettierrc.json` and use ESLint flat config for JavaScript and TypeScript.
 - **Testing policy:** Do not author or run tests unless the user changes this
@@ -96,3 +96,12 @@
 - **Quick access:** Keep aliases derived from the utility catalog. Favorites,
   recent tools, and utility routes are available from the command palette and
   workspace pages.
+
+## Archived workspace quick access
+
+- This policy supersedes the earlier Phase 6 quick-access decision below.
+- Keep the favorites and utility-history implementation and documentation in
+  the repository, but remove their routes and user-facing controls from the
+  application until they are useful for the current toolkit.
+- Stop recording utility visits. Preserve existing local favorites and visit
+  records without reading, changing, or deleting them in the application.
