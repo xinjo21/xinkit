@@ -58,10 +58,18 @@ export function TimePage() {
         title="Time conversion"
       />
       <Panel className="space-y-6 p-6">
-        <div className="flex gap-2" role="group" aria-label="Conversion mode">
+        <div
+          aria-label="Conversion mode"
+          className="flex border-b border-xinkit-border"
+          role="group"
+        >
           <button
             aria-pressed={mode === "zones"}
-            className="min-h-9 border border-xinkit-border px-3 text-xs text-xinkit-text aria-pressed:border-terminal-blue aria-pressed:text-terminal-blue"
+            className={`flex-1 border-b-2 px-3 py-3 text-xs transition-colors ${
+              mode === "zones"
+                ? "border-terminal-blue text-terminal-blue"
+                : "border-transparent text-xinkit-muted hover:text-xinkit-text"
+            }`}
             onClick={() => setMode("zones")}
             type="button"
           >
@@ -69,7 +77,11 @@ export function TimePage() {
           </button>
           <button
             aria-pressed={mode === "timestamp"}
-            className="min-h-9 border border-xinkit-border px-3 text-xs text-xinkit-text aria-pressed:border-terminal-blue aria-pressed:text-terminal-blue"
+            className={`flex-1 border-b-2 px-3 py-3 text-xs transition-colors ${
+              mode === "timestamp"
+                ? "border-terminal-blue text-terminal-blue"
+                : "border-transparent text-xinkit-muted hover:text-xinkit-text"
+            }`}
             onClick={() => setMode("timestamp")}
             type="button"
           >

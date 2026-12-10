@@ -47,10 +47,18 @@ export function DatePage() {
         title="Date calculator"
       />
       <Panel className="space-y-6 p-6">
-        <div className="flex gap-2" role="group" aria-label="Calculation mode">
+        <div
+          aria-label="Calculation mode"
+          className="flex border-b border-xinkit-border"
+          role="group"
+        >
           <button
             aria-pressed={mode === "difference"}
-            className="min-h-9 border border-xinkit-border px-3 text-xs text-xinkit-text aria-pressed:border-terminal-blue aria-pressed:text-terminal-blue"
+            className={`flex-1 border-b-2 px-3 py-3 text-xs transition-colors ${
+              mode === "difference"
+                ? "border-terminal-blue text-terminal-blue"
+                : "border-transparent text-xinkit-muted hover:text-xinkit-text"
+            }`}
             onClick={() => setMode("difference")}
             type="button"
           >
@@ -58,7 +66,11 @@ export function DatePage() {
           </button>
           <button
             aria-pressed={mode === "offset"}
-            className="min-h-9 border border-xinkit-border px-3 text-xs text-xinkit-text aria-pressed:border-terminal-blue aria-pressed:text-terminal-blue"
+            className={`flex-1 border-b-2 px-3 py-3 text-xs transition-colors ${
+              mode === "offset"
+                ? "border-terminal-blue text-terminal-blue"
+                : "border-transparent text-xinkit-muted hover:text-xinkit-text"
+            }`}
             onClick={() => setMode("offset")}
             type="button"
           >
