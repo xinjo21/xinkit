@@ -77,3 +77,22 @@
 - **Maker notes and shutter counts:** Use ExifTool's manufacturer/model-aware
   MakerNote decoding to expose shutter counts where available. Do not promise
   universal camera/model support.
+
+## Phases 5 and 6
+
+- **Metadata removal:** Try the installed ExifTool WebAssembly writer first
+  with all metadata groups removed, preserving the input image data when the
+  format is supported. Verify the output before enabling downloads. If format
+  writing or verification fails, use a browser canvas re-encode only when the
+  browser can decode the image; label the fallback and its format/quality
+  limitations. Keep original files untouched and process them locally.
+- **Batch outputs:** Process selected files sequentially, retain outputs only
+  in page memory, and offer individual and batch downloads. Do not persist
+  source files, image metadata, or cleaned output.
+- **Workspace data:** Use the installed Dexie/IndexedDB dependency for
+  favorites, workspace preferences, and a bounded utility-visit history.
+  History stores utility paths and timestamps only; omit URL search parameters,
+  command inputs, generated passwords, and image metadata.
+- **Quick access:** Keep aliases derived from the utility catalog. Favorites,
+  recent tools, and utility routes are available from the command palette and
+  workspace pages.

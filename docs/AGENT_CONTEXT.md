@@ -2,8 +2,8 @@
 
 ## Current phase
 
-Phase 4 — Image metadata inspection is implemented. Phases 1 and 2 have been
-visually accepted; Phase 3 currency conversion is implemented.
+Phases 0–6 are implemented. Phases 1 and 2 have been visually accepted; Phases
+5 and 6 have not received a manual browser acceptance pass.
 
 ## Completed
 
@@ -17,6 +17,11 @@ visually accepted; Phase 3 currency conversion is implemented.
   currency utilities with feature logic separated from React presentation.
 - Added local image metadata inspection using ExifTool WebAssembly; metadata is
   displayed in the browser and is not persisted or transmitted.
+- Added batched local image metadata removal with ExifTool-first processing,
+  verified outputs, a labeled browser re-encode fallback, and downloads.
+- Added IndexedDB-backed favorites, recent utilities, bounded route-only
+  history, workspace settings, and command-palette shortcuts. History stores
+  utility paths and timestamps only, not queries or tool inputs.
 
 ## Pending
 
@@ -73,9 +78,7 @@ Tests are intentionally not authored or run per user instruction.
 
 ## Recommended next steps
 
-Begin Phase 4 by researching supported image metadata and shutter-count
-availability. Keep feature logic in relevant folders and separate from view
-components. Do not author or run tests.
+Continue with Phase 7 — PWA and optimization. Do not author or run tests.
 
 ## Rejected approaches
 

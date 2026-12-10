@@ -46,15 +46,15 @@ the user changes that instruction.
 - [x] Research supported maker-note and shutter-count availability.
 - [x] Add a compatibility matrix.
 
-## [ ] Phase 5 — Metadata removal
+## [x] Phase 5 — Metadata removal
 
-- [ ] Implement format-aware metadata removal and a clearly labeled fallback.
-- [ ] Add batch workflow, output verification, and download behavior.
+- [x] Implement format-aware metadata removal and a clearly labeled fallback.
+- [x] Add batch workflow, output verification, and download behavior.
 
-## [ ] Phase 6 — Productivity features
+## [x] Phase 6 — Productivity features
 
-- [ ] Implement favorites, recents, history, and settings behavior.
-- [ ] Add deterministic quick commands and complete keyboard workflows.
+- [x] Implement favorites, recents, history, and settings behavior.
+- [x] Add deterministic quick commands and complete keyboard workflows.
 
 ## [ ] Phase 7 — PWA and optimization
 

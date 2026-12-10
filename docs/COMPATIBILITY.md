@@ -41,7 +41,12 @@ See `package.json` and `package-lock.json` for resolved dependency versions.
 - File selection is local to the browser. Browser preview availability may
   differ by format and browser; metadata parsing can still succeed without a
   preview.
-- Metadata removal support has not been established.
+- Metadata removal uses `@colorhythm/exiftool-wasm` 1.0.12 and ExifTool 13.67
+  locally. Format writing varies; the browser fallback re-encodes only images
+  that the browser can decode and is explicitly labeled. Browser/format
+  behavior has not received a manual acceptance pass.
+- Removal outputs are checked with ExifTool for supported EXIF, IPTC, XMP,
+  MakerNotes, GPS, ICC, Photoshop, PNG, JFIF, QuickTime, RIFF, and JUMBF groups.
 - PWA and offline cache behavior are not implemented yet.
 
 Revisit this matrix when each owning phase establishes and verifies its support.

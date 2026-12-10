@@ -31,7 +31,7 @@ aliases, command suggestions, and the in-app manual derived from that catalog.
 - `src/components/ui`: reusable UI primitives.
 - `src/components/layout`: app shell, navigation, status bar, and command UI.
 - `src/features`: dashboard and individual tools organized by feature.
-- `src/database`: local structured storage using IndexedDB/Dexie where needed.
+- `src/database`: local structured storage using IndexedDB/Dexie.
 - `src/services`: external exchange-rate provider boundary and other I/O.
 - `src/workers`: expensive image or calculation work.
 - `src/lib`, `src/utils`, `src/hooks`, `src/types`, `src/config`: shared
@@ -66,5 +66,7 @@ The shell, dashboard, utility catalog, navigation, command dialog, status bar,
 shared primitives, and feature pages are separated into focused files. Unit,
 password, time, date, and megapixel calculations run locally in the browser.
 Currency reference rates come from Frankfurter through the currency feature's
-provider boundary and are cached locally for offline use. Image-processing
-routes remain placeholders.
+provider boundary and are cached locally for offline use. Image metadata
+inspection and removal run locally in the browser. Favorites, workspace
+preferences, and route-only utility history use IndexedDB; history does not
+retain query strings or tool inputs.
